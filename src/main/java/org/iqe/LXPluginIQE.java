@@ -94,6 +94,12 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
         
         lx.registry.addEffect(MindshowEffect.class);
 
+        // Conventional DMX fixtures (pars, bars, moving heads, matrix panels)
+        // described by profile; one Art-Net packet per universe for all of them.
+        lx.registry.addFixture(org.iqe.dmx.DmxFixture.class);
+        lx.registry.addEffect(org.iqe.dmx.Movers.class);
+        lx.addOutput(new org.iqe.dmx.DmxOutput(lx));
+
         initializeAutopilot();
 
         running = true;
@@ -243,6 +249,7 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
     public void projectOpen() {
         LOG.info("Project open, dumping OSC state for clients");
         Audio.get().osc.refresh();
+        AudioInputSelect.apply(lx);
 
         LOG.info("LX number of mixer channels {}", lx.engine.mixer.getChannels().size());
         lx.engine.mixer.getChannels().forEach(c -> LOG.info("Adding listener that never fires for channel name: {}", c.label.getString()));

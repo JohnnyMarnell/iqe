@@ -1,0 +1,56 @@
+{
+  "id": "eliminator-cosmic-burst-m1",
+  "label": "Eliminator Cosmic Burst (Mode 1)",
+  "channels": 7,
+  "layout": [
+    {
+      "offset": 1,
+      "name": "rotation",
+      "cls": "static",
+      "safe": 127,
+      "max": 129
+    },
+    {
+      "offset": 2,
+      "name": "strobe",
+      "cls": "forbidden",
+      "safe": 0,
+      "max": 31
+    },
+    {
+      "offset": 3,
+      "name": "dimmer",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 4,
+      "name": "dimmer_fine",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 5,
+      "name": "effect",
+      "cls": "static",
+      "safe": 12,
+      "max": 15
+    },
+    {
+      "offset": 6,
+      "name": "show",
+      "cls": "static",
+      "safe": 0,
+      "max": 45
+    },
+    {
+      "offset": 7,
+      "name": "speed",
+      "cls": "static",
+      "safe": 0,
+      "max": 255
+    }
+  ]
+}

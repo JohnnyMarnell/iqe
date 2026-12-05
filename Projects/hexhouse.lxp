@@ -1,0 +1,2065 @@
+{
+ "version": "0.4.2-SNAPSHOT",
+ "timestamp": 0,
+ "model": {
+  "id": 1,
+  "class": "heronarts.lx.structure.LXStructure",
+  "internal": {},
+  "parameters": {
+   "label": "hexhouse-2026"
+  },
+  "children": {},
+  "output": {},
+  "fixtures": [
+   {
+    "id": 2,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P1",
+     "x": 43,
+     "y": 300,
+     "z": 80,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 1
+    },
+    "children": {}
+   },
+   {
+    "id": 3,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P5",
+     "x": 43,
+     "y": 300,
+     "z": 65,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 9
+    },
+    "children": {}
+   },
+   {
+    "id": 4,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P9",
+     "x": 43,
+     "y": 300,
+     "z": 50,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 17
+    },
+    "children": {}
+   },
+   {
+    "id": 5,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P2",
+     "x": 43,
+     "y": 300,
+     "z": 35,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 25
+    },
+    "children": {}
+   },
+   {
+    "id": 6,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P6",
+     "x": 43,
+     "y": 300,
+     "z": 20,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 33
+    },
+    "children": {}
+   },
+   {
+    "id": 7,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P10",
+     "x": 43,
+     "y": 300,
+     "z": 5,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 41
+    },
+    "children": {}
+   },
+   {
+    "id": 8,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P3",
+     "x": 81,
+     "y": 300,
+     "z": 80,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 49
+    },
+    "children": {}
+   },
+   {
+    "id": 9,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P7",
+     "x": 81,
+     "y": 300,
+     "z": 65,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 57
+    },
+    "children": {}
+   },
+   {
+    "id": 10,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P11",
+     "x": 81,
+     "y": 300,
+     "z": 50,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 65
+    },
+    "children": {}
+   },
+   {
+    "id": 11,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P4",
+     "x": 81,
+     "y": 300,
+     "z": 35,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 73
+    },
+    "children": {}
+   },
+   {
+    "id": 12,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P8",
+     "x": 81,
+     "y": 300,
+     "z": 20,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 81
+    },
+    "children": {}
+   },
+   {
+    "id": 13,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P12",
+     "x": 81,
+     "y": 300,
+     "z": 5,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbl-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 89
+    },
+    "children": {}
+   },
+   {
+    "id": 14,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P17",
+     "x": 24,
+     "y": 300,
+     "z": 65,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 100
+    },
+    "children": {}
+   },
+   {
+    "id": 15,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P22",
+     "x": 24,
+     "y": 300,
+     "z": 50,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 107
+    },
+    "children": {}
+   },
+   {
+    "id": 16,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P27",
+     "x": 24,
+     "y": 300,
+     "z": 35,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 114
+    },
+    "children": {}
+   },
+   {
+    "id": 17,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P15",
+     "x": 24,
+     "y": 300,
+     "z": 20,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 121
+    },
+    "children": {}
+   },
+   {
+    "id": 18,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P20",
+     "x": 24,
+     "y": 300,
+     "z": 5,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 128
+    },
+    "children": {}
+   },
+   {
+    "id": 19,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P16",
+     "x": 100,
+     "y": 300,
+     "z": 65,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 135
+    },
+    "children": {}
+   },
+   {
+    "id": 20,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P21",
+     "x": 100,
+     "y": 300,
+     "z": 50,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 142
+    },
+    "children": {}
+   },
+   {
+    "id": 21,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P26",
+     "x": 100,
+     "y": 300,
+     "z": 35,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 149
+    },
+    "children": {}
+   },
+   {
+    "id": 22,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P25",
+     "x": 100,
+     "y": 300,
+     "z": 20,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 156
+    },
+    "children": {}
+   },
+   {
+    "id": 23,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P30",
+     "x": 100,
+     "y": 300,
+     "z": 5,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 163
+    },
+    "children": {}
+   },
+   {
+    "id": 24,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH5",
+     "x": 115,
+     "y": 300,
+     "z": 127,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/eliminator-stealth-beam-m2",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 170
+    },
+    "children": {}
+   },
+   {
+    "id": 25,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH8",
+     "x": 103,
+     "y": 300,
+     "z": 127,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/elation-zcl-360i-ext",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 187
+    },
+    "children": {}
+   },
+   {
+    "id": 26,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH9",
+     "x": 128,
+     "y": 300,
+     "z": 127,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/elation-zcl-360i-ext",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 208
+    },
+    "children": {}
+   },
+   {
+    "id": 27,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH1",
+     "x": 62,
+     "y": 300,
+     "z": 65,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/elation-zcl-360i-ext",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 230
+    },
+    "children": {}
+   },
+   {
+    "id": 28,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH2",
+     "x": 62,
+     "y": 300,
+     "z": 20,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/elation-zcl-360i-ext",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 251
+    },
+    "children": {}
+   },
+   {
+    "id": 29,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH3",
+     "x": 62,
+     "y": 300,
+     "z": 80,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/eliminator-stealth-beam-m2",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 280
+    },
+    "children": {}
+   },
+   {
+    "id": 30,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH6",
+     "x": 62,
+     "y": 300,
+     "z": 50,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/eliminator-stealth-beam-m2",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 297
+    },
+    "children": {}
+   },
+   {
+    "id": 31,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH4",
+     "x": 62,
+     "y": 300,
+     "z": 35,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/eliminator-stealth-beam-m2",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 314
+    },
+    "children": {}
+   },
+   {
+    "id": 32,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "MH7",
+     "x": 62,
+     "y": 300,
+     "z": 5,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/eliminator-stealth-beam-m2",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 331
+    },
+    "children": {}
+   },
+   {
+    "id": 33,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P13",
+     "x": 24,
+     "y": 300,
+     "z": 80,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 410
+    },
+    "children": {}
+   },
+   {
+    "id": 34,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "P14",
+     "x": 100,
+     "y": 300,
+     "z": 80,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/adj-saber-spot-rgbw-m7",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 417
+    },
+    "children": {}
+   },
+   {
+    "id": 35,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "PN1",
+     "x": 62,
+     "y": 300,
+     "z": 115.5,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/chauvet-shocker-panel-fx-m4",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 440
+    },
+    "children": {}
+   },
+   {
+    "id": 36,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "LA2",
+     "x": 74,
+     "y": 300,
+     "z": 116,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/eliminator-cosmic-burst-m1",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 1,
+     "address": 487
+    },
+    "children": {}
+   },
+   {
+    "id": 37,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "B2",
+     "x": 0,
+     "y": 50,
+     "z": 76,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/blizzard-max-l-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 3,
+     "address": 450
+    },
+    "children": {}
+   },
+   {
+    "id": 38,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "B3",
+     "x": 0,
+     "y": 50,
+     "z": 48.00000000000001,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/blizzard-max-l-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 3,
+     "address": 456
+    },
+    "children": {}
+   },
+   {
+    "id": 39,
+    "class": "org.iqe.dmx.DmxFixture",
+    "internal": {},
+    "parameters": {
+     "label": "B4",
+     "x": 0,
+     "y": 50,
+     "z": 20,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0,
+     "scale": 1,
+     "enabled": true,
+     "brightness": 1,
+     "profile": "hexhouse/blizzard-max-l-m8",
+     "host": "127.0.0.1",
+     "port": 6454,
+     "universe": 3,
+     "address": 462
+    },
+    "children": {}
+   }
+  ]
+ },
+ "engine": {
+  "id": 1073,
+  "class": "heronarts.lx.LXEngine",
+  "internal": {},
+  "parameters": {
+   "label": "Engine",
+   "framesPerSecond": 60.0,
+   "speed": 1.0,
+   "multithreaded": true
+  },
+  "children": {
+   "mixer": {
+    "id": 1069,
+    "class": "heronarts.lx.mixer.LXMixerEngine",
+    "internal": {},
+    "parameters": {
+     "label": "Mixer",
+     "focusedChannel": 0
+    },
+    "children": {
+     "master": {
+      "id": 1072,
+      "class": "heronarts.lx.mixer.LXMasterBus",
+      "internal": {},
+      "parameters": {
+       "label": "Master",
+       "fader": 1.0
+      },
+      "children": {},
+      "effects": [
+       {
+        "id": 1062,
+        "class": "org.iqe.GlobalControls",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Global Controls",
+         "enabled": true,
+         "speed": 0.0
+        },
+        "children": {
+         "modulation": {
+          "id": 1063,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1064,
+        "class": "org.iqe.Audio$NO_TOUCHY",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "NO_TOUCHY",
+         "enabled": true,
+         "limitBassRetrigger": true
+        },
+        "children": {
+         "modulation": {
+          "id": 1065,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1066,
+        "class": "org.iqe.dmx.Movers",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Movers",
+         "enabled": true,
+         "program": 1,
+         "size": 0.07,
+         "sync": true,
+         "beats": 16.0,
+         "spread": 0.5,
+         "pan": 0.5,
+         "tilt": 0.42,
+         "audio": 0.5
+        },
+        "children": {
+         "modulation": {
+          "id": 1067,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       }
+      ],
+      "clips": []
+     }
+    },
+    "channels": [
+     {
+      "id": 1043,
+      "class": "heronarts.lx.mixer.LXChannel",
+      "internal": {},
+      "parameters": {
+       "label": "Color",
+       "fader": 1.0,
+       "enabled": true,
+       "blendMode": 0,
+       "autoCycleEnabled": true,
+       "autoCycleMode": 0,
+       "transitionEnabled": true,
+       "focusedPattern": 0,
+       "autoCycleTimeSecs": 40.0,
+       "transitionTimeSecs": 6.0
+      },
+      "children": {},
+      "effects": [],
+      "clips": [],
+      "patternIndex": 0,
+      "patterns": [
+       {
+        "id": 1033,
+        "class": "heronarts.lx.pattern.color.GradientPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Across",
+         "enabled": true,
+         "xAmount": 1.0,
+         "yAmount": 0.0,
+         "zAmount": 0.0,
+         "colorMode": 1,
+         "blendMode": 0,
+         "gradient": 1.0,
+         "paletteIndex": 1,
+         "paletteStops": 3,
+         "gradientRange": 200.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1034,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1035,
+        "class": "heronarts.lx.pattern.color.GradientPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Front to back",
+         "enabled": true,
+         "xAmount": 0.0,
+         "yAmount": 0.0,
+         "zAmount": 1.0,
+         "colorMode": 1,
+         "blendMode": 0,
+         "gradient": 1.0,
+         "paletteIndex": 1,
+         "paletteStops": 3,
+         "gradientRange": 200.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1036,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1037,
+        "class": "heronarts.lx.pattern.color.GradientPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Diagonal",
+         "enabled": true,
+         "xAmount": 0.7,
+         "yAmount": 0.0,
+         "zAmount": 0.7,
+         "colorMode": 1,
+         "blendMode": 0,
+         "gradient": 1.0,
+         "paletteIndex": 1,
+         "paletteStops": 3,
+         "gradientRange": 200.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1038,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1039,
+        "class": "heronarts.lx.pattern.color.GradientPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Counter diagonal",
+         "enabled": true,
+         "xAmount": -0.7,
+         "yAmount": 0.0,
+         "zAmount": 0.7,
+         "colorMode": 1,
+         "blendMode": 0,
+         "gradient": 1.0,
+         "paletteIndex": 1,
+         "paletteStops": 3,
+         "gradientRange": 200.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1040,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1041,
+        "class": "heronarts.lx.pattern.color.GradientPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Wide",
+         "enabled": true,
+         "xAmount": 0.4,
+         "yAmount": 0.0,
+         "zAmount": 0.2,
+         "colorMode": 1,
+         "blendMode": 0,
+         "gradient": 1.0,
+         "paletteIndex": 1,
+         "paletteStops": 2,
+         "gradientRange": 200.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1042,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       }
+      ]
+     },
+     {
+      "id": 1058,
+      "class": "heronarts.lx.mixer.LXChannel",
+      "internal": {},
+      "parameters": {
+       "label": "Texture",
+       "fader": 1.0,
+       "enabled": true,
+       "blendMode": 1,
+       "autoCycleEnabled": true,
+       "autoCycleMode": 0,
+       "transitionEnabled": true,
+       "focusedPattern": 0,
+       "autoCycleTimeSecs": 32.0,
+       "transitionTimeSecs": 5.0
+      },
+      "children": {},
+      "effects": [],
+      "clips": [],
+      "patternIndex": 0,
+      "patterns": [
+       {
+        "id": 1044,
+        "class": "heronarts.lx.pattern.texture.NoisePattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Clouds",
+         "enabled": true,
+         "midpoint": 45.0,
+         "contrast": 120.0,
+         "minLevel": 18.0,
+         "maxLevel": 100.0,
+         "scale": 1.0,
+         "minScale": 1.0,
+         "maxScale": 10.0,
+         "xScale": 0.2,
+         "yScale": 0.0,
+         "zScale": 0.3,
+         "motion": true,
+         "motionSpeed": 0.25,
+         "motionSpeedRange": 12.0,
+         "xMotion": 0.3,
+         "yMotion": 0.0,
+         "zMotion": 0.6,
+         "algorithm": 0,
+         "octaves": 2
+        },
+        "children": {
+         "modulation": {
+          "id": 1045,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1046,
+        "class": "heronarts.lx.pattern.form.ChevronPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Tide",
+         "enabled": true,
+         "x": 0.5,
+         "y": 0.5,
+         "z": 0.5,
+         "xAmt": 0.0,
+         "yAmt": 0.0,
+         "zAmt": 1.0,
+         "stripes": 0.2,
+         "sharp": 0.2,
+         "speedBipolar": 18.0,
+         "speedIsBipolar": true,
+         "speedRange": 0.4,
+         "level": 1.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1047,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1048,
+        "class": "heronarts.lx.pattern.texture.NoisePattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Slow ridges",
+         "enabled": true,
+         "midpoint": 45.0,
+         "contrast": 120.0,
+         "minLevel": 25.0,
+         "maxLevel": 100.0,
+         "scale": 1.0,
+         "minScale": 1.0,
+         "maxScale": 10.0,
+         "xScale": 0.35,
+         "yScale": 0.0,
+         "zScale": 0.15,
+         "motion": true,
+         "motionSpeed": 0.18,
+         "motionSpeedRange": 12.0,
+         "xMotion": 0.3,
+         "yMotion": 0.0,
+         "zMotion": 0.6,
+         "algorithm": 3,
+         "octaves": 2
+        },
+        "children": {
+         "modulation": {
+          "id": 1049,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1050,
+        "class": "heronarts.lx.pattern.form.ChevronPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Arrow",
+         "enabled": true,
+         "x": 0.5,
+         "y": 0.5,
+         "z": 0.5,
+         "xAmt": 0.8,
+         "yAmt": 0.0,
+         "zAmt": 0.8,
+         "stripes": 0.3,
+         "sharp": 0.2,
+         "speedBipolar": -14.0,
+         "speedIsBipolar": true,
+         "speedRange": 0.4,
+         "level": 1.0,
+         "rotate": false
+        },
+        "children": {
+         "modulation": {
+          "id": 1051,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1052,
+        "class": "heronarts.lx.pattern.form.PlanesPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Planes",
+         "enabled": true
+        },
+        "children": {
+         "modulation": {
+          "id": 1053,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1054,
+        "class": "heronarts.lx.pattern.texture.NoisePattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Drift",
+         "enabled": true,
+         "midpoint": 45.0,
+         "contrast": 90.0,
+         "minLevel": 30.0,
+         "maxLevel": 100.0,
+         "scale": 1.0,
+         "minScale": 1.0,
+         "maxScale": 10.0,
+         "xScale": 0.1,
+         "yScale": 0.0,
+         "zScale": 0.5,
+         "motion": true,
+         "motionSpeed": 0.25,
+         "motionSpeedRange": 12.0,
+         "xMotion": -0.4,
+         "yMotion": 0.0,
+         "zMotion": 0.2,
+         "algorithm": 0,
+         "octaves": 2
+        },
+        "children": {
+         "modulation": {
+          "id": 1055,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1056,
+        "class": "heronarts.lx.pattern.texture.SparklePattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Glints",
+         "enabled": true,
+         "density": 30.0,
+         "speed": 0.3,
+         "variation": 40.0,
+         "duration": 100.0,
+         "sharp": -0.4,
+         "baseLevel": 35.0,
+         "minLevel": 55.0,
+         "maxLevel": 100.0
+        },
+        "children": {
+         "modulation": {
+          "id": 1057,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       }
+      ]
+     },
+     {
+      "id": 1061,
+      "class": "heronarts.lx.mixer.LXChannel",
+      "internal": {},
+      "parameters": {
+       "label": "Spectrum",
+       "fader": 0.0,
+       "enabled": true,
+       "blendMode": 0,
+       "autoCycleEnabled": false,
+       "autoCycleMode": 0,
+       "transitionEnabled": false,
+       "focusedPattern": 0
+      },
+      "children": {},
+      "effects": [],
+      "clips": [],
+      "patternIndex": 0,
+      "patterns": [
+       {
+        "id": 1059,
+        "class": "org.iqe.pattern.EqVisualizerPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "EQ across the room",
+         "enabled": true
+        },
+        "children": {
+         "modulation": {
+          "id": 1060,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       }
+      ]
+     }
+    ]
+   },
+   "modulation": {
+    "id": 1070,
+    "class": "heronarts.lx.modulation.LXModulationEngine",
+    "internal": {},
+    "parameters": {
+     "label": "Modulation"
+    },
+    "children": {},
+    "modulators": [
+     {
+      "id": 1068,
+      "class": "org.iqe.AudioModulators$Root",
+      "internal": {},
+      "parameters": {
+       "label": "NO_TOUCHY",
+       "running": true
+      },
+      "children": {}
+     }
+    ],
+    "modulations": [],
+    "triggers": []
+   },
+   "output": {
+    "id": 1071,
+    "class": "heronarts.lx.LXEngine$Output",
+    "internal": {},
+    "parameters": {
+     "label": "Output",
+     "enabled": true,
+     "brightness": 1.0
+    },
+    "children": {}
+   },
+   "audio": {
+    "id": 1001,
+    "class": "heronarts.lx.audio.LXAudioEngine",
+    "internal": {},
+    "parameters": {
+     "label": "Audio",
+     "enabled": true,
+     "mode": 0
+    },
+    "children": {
+     "input": {
+      "id": 1002,
+      "class": "heronarts.lx.audio.LXAudioInput",
+      "internal": {},
+      "parameters": {
+       "label": "Input",
+       "device": 0
+      },
+      "children": {}
+     },
+     "meter": {
+      "id": 1003,
+      "class": "heronarts.lx.audio.GraphicMeter",
+      "internal": {},
+      "parameters": {
+       "label": "Meter",
+       "running": true,
+       "gain": 6.0,
+       "range": 42.0,
+       "attack": 12.0,
+       "release": 220.0,
+       "slope": 4.5
+      },
+      "children": {}
+     }
+    }
+   },
+   "tempo": {
+    "id": 1000,
+    "class": "heronarts.lx.Tempo",
+    "internal": {},
+    "parameters": {
+     "label": "Tempo",
+     "clockSource": 0,
+     "period": 517.2413793103449,
+     "bpm": 116.0,
+     "beatsPerMeasure": 4,
+     "enabled": true
+    },
+    "children": {}
+   },
+   "palette": {
+    "id": 1028,
+    "class": "heronarts.lx.color.LXPalette",
+    "internal": {},
+    "parameters": {
+     "label": "Color Palette",
+     "transitionEnabled": true,
+     "transitionTimeSecs": 6.0,
+     "transitionMode": 1,
+     "autoCycleEnabled": true,
+     "autoCycleMode": 0,
+     "autoCycleTimeSecs": 48.0
+    },
+    "children": {
+     "swatch": {
+      "id": 1032,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Sunset",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1029,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 33,
+         "primary/saturation": 84,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1030,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 317,
+         "primary/saturation": 92,
+         "primary/brightness": 78
+        },
+        "children": {}
+       },
+       {
+        "id": 1031,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 61,
+         "primary/saturation": 86,
+         "primary/brightness": 100
+        },
+        "children": {}
+       }
+      ]
+     }
+    },
+    "swatches": [
+     {
+      "id": 1007,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Sunset",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1004,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 33,
+         "primary/saturation": 84,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1005,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 317,
+         "primary/saturation": 92,
+         "primary/brightness": 78
+        },
+        "children": {}
+       },
+       {
+        "id": 1006,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 61,
+         "primary/saturation": 86,
+         "primary/brightness": 100
+        },
+        "children": {}
+       }
+      ]
+     },
+     {
+      "id": 1011,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Moody",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1008,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 0,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1009,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 317,
+         "primary/saturation": 92,
+         "primary/brightness": 59
+        },
+        "children": {}
+       },
+       {
+        "id": 1010,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 39,
+         "primary/saturation": 100,
+         "primary/brightness": 87
+        },
+        "children": {}
+       }
+      ]
+     },
+     {
+      "id": 1015,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Undersea",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1012,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 202,
+         "primary/saturation": 74,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1013,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 235,
+         "primary/saturation": 68,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1014,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 4,
+         "primary/saturation": 84,
+         "primary/brightness": 98
+        },
+        "children": {}
+       }
+      ]
+     },
+     {
+      "id": 1019,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Disco",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1016,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 302,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1017,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 35,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1018,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 179,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       }
+      ]
+     },
+     {
+      "id": 1023,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Lagoon",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1020,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 179,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1021,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 215,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1022,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 91,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       }
+      ]
+     },
+     {
+      "id": 1027,
+      "class": "heronarts.lx.color.LXSwatch",
+      "internal": {},
+      "parameters": {
+       "label": "Ember",
+       "autoCycleEligible": true
+      },
+      "children": {},
+      "colors": [
+       {
+        "id": 1024,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 17,
+         "primary/saturation": 75,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1025,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 0,
+         "primary/saturation": 100,
+         "primary/brightness": 100
+        },
+        "children": {}
+       },
+       {
+        "id": 1026,
+        "class": "heronarts.lx.color.LXDynamicColor",
+        "internal": {},
+        "parameters": {
+         "label": "LX",
+         "mode": 0,
+         "primary/hue": 311,
+         "primary/saturation": 88,
+         "primary/brightness": 87
+        },
+        "children": {}
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "externals": {
+  "ui": {
+   "preview": {
+    "projection": 0,
+    "perspective": 30.0,
+    "camera": {
+     "active": true,
+     "radius": 600.0,
+     "theta": 30.0,
+     "phi": -30.0,
+     "x": 65.0,
+     "y": 300.0,
+     "z": 64.0
+    },
+    "focus": 0,
+    "pointCloud": {
+     "pointSize": 60.0,
+     "depthTest": false,
+     "ledStyle": 0
+    },
+    "grid": {
+     "visible": false
+    },
+    "axes": {
+     "visible": false
+    }
+   }
+  }
+ }
+}

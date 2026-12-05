@@ -1,0 +1,49 @@
+{
+  "id": "blizzard-max-l-m8",
+  "label": "Blizzard Lighting Max L (Mode 8)",
+  "channels": 6,
+  "layout": [
+    {
+      "offset": 1,
+      "name": "dimmer",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 2,
+      "name": "shutter",
+      "cls": "static",
+      "safe": 8,
+      "max": 10
+    },
+    {
+      "offset": 3,
+      "name": "red",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 4,
+      "name": "green",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 5,
+      "name": "blue",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 6,
+      "name": "sound_active",
+      "cls": "forbidden",
+      "safe": 0,
+      "max": 5
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "elation-zcl-360i-ext",
+  "label": "Elation ZCL 360i copy2 (Extended)",
+  "channels": 21,
+  "panRangeDeg": 540,
+  "tiltRangeDeg": 360,
+  "layout": [
+    {
+      "offset": 1,
+      "name": "pan",
+      "cls": "position",
+      "safe": 128,
+      "max": 255
+    },
+    {
+      "offset": 2,
+      "name": "pan_fine",
+      "cls": "position",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 3,
+      "name": "tilt",
+      "cls": "position",
+      "safe": 128,
+      "max": 255
+    },
+    {
+      "offset": 4,
+      "name": "tilt_fine",
+      "cls": "position",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 5,
+      "name": "infinite_pan",
+      "cls": "static",
+      "safe": 0,
+      "max": 127
+    },
+    {
+      "offset": 6,
+      "name": "infinite_tilt",
+      "cls": "static",
+      "safe": 0,
+      "max": 127
+    },
+    {
+      "offset": 7,
+      "name": "red",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 8,
+      "name": "green",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 9,
+      "name": "blue",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 10,
+      "name": "white",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 11,
+      "name": "color_preset",
+      "cls": "static",
+      "safe": 0,
+      "max": 0
+    },
+    {
+      "offset": 12,
+      "name": "strobe",
+      "cls": "forbidden",
+      "safe": 0,
+      "max": 31
+    },
+    {
+      "offset": 13,
+      "name": "dimmer",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 14,
+      "name": "dimmer_fine",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 15,
+      "name": "zoom",
+      "cls": "beam",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 16,
+      "name": "program_macro",
+      "cls": "static",
+      "safe": 0,
+      "max": 0
+    },
+    {
+      "offset": 17,
+      "name": "macro_speed",
+      "cls": "static",
+      "safe": 128,
+      "max": 130
+    },
+    {
+      "offset": 18,
+      "name": "macro_fade",
+      "cls": "static",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 19,
+      "name": "dimmer_curve",
+      "cls": "static",
+      "safe": 0,
+      "max": 20
+    },
+    {
+      "offset": 20,
+      "name": "pan_tilt_speed",
+      "cls": "beam",
+      "safe": 0,
+      "max": 225
+    },
+    {
+      "offset": 21,
+      "name": "internal_program",
+      "cls": "forbidden",
+      "safe": 0,
+      "max": 79
+    }
+  ]
+}
