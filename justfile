@@ -478,6 +478,34 @@ pb-emu-2d:
         print(f'{p["name"]:50} {p["source"]:16} {",".join(c["fn"] for c in p.get("controls", []))}')
     print(f"{len(rows)} canonical 2D patterns")
 
+# ── Pixelblaze bytecode VM in Java (org.iqe.pb) — docs/PIXELBLAZE-VM.md ───────
+# LX runs staff-infection's compiled pattern library natively; the library is
+# bundled in the jar (src/main/resources/pixelblaze/vm/library.zip).
+
+# Regenerate the bundled pattern library from a staff-infection checkout.
+# `just pb-sync --check` only reports whether it is out of date.
+[doc("Regenerate the bundled Pixelblaze pattern library from staff-infection.")]
+pb-sync *args:
+    STAFF_INFECTION={{STAFF}} node scripts/pb-sync-library.mjs {{args}}
+
+# Every bundled pattern, rendered by Node's JS VM and by the Java VM, diffed.
+# Rewrites docs/pb-vm-conformance.md; --golden also refreshes the JUnit fixtures.
+[doc("Differential test: Java Pixelblaze VM vs staff-infection's JS VM, every pattern.")]
+pb-conformance *args:
+    STAFF_INFECTION={{STAFF}} node scripts/pb-conformance.mjs {{args}}
+
+# Ex: just pb-render --bin KITT --pixels 24 --frames 3 --seed 1
+# Ex: just pb-render --list "fire AND 2D"
+[doc("Headless Pixelblaze render / catalog listing (PbRender; --help for flags).")]
+pb-render *args:
+    scripts/pb-render.sh {{args}}
+
+# Ex: just pb-bench            (ten patterns at 10,080 px)
+# Ex: just pb-bench --all      (the whole library, with percentiles)
+[doc("Benchmark the Java Pixelblaze VM: ms/frame at 10,080 pixels.")]
+pb-bench *args:
+    scripts/pb-render.sh --bench {{args}}
+
 # ── Video prep for VideoPattern (src/scripts) ────────────────────────────────
 # Needs `just venv-video`. Outputs go next to the input unless -o given.
 

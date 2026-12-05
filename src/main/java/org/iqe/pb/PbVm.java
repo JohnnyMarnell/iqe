@@ -495,12 +495,11 @@ public final class PbVm {
     final long[] stack = this.stack;
     final long[] globals = this.globals;
     final PbApi api = this.api;
-    final int nwords = words.length;
     int pc = this.pc, sp = this.sp, fp = this.fp;
     long budget = opsLeft;
 
     for (;;) {
-      if (pc < 0 || pc >= nwords) throw new PbVmError("pc out of range: " + pc);
+      // A pc outside the code faults as ArrayIndexOutOfBounds, which call() turns into a PbVmError.
       final int w = words[pc++];
       if (--budget < 0) {
         opsLeft = 0;
@@ -568,9 +567,27 @@ public final class PbVm {
           } else {
             lv = globals[inline];
           }
-          this.sp = sp; this.fp = fp;
-          enter(((int) lv) >>> 1, argc, pc);
-          sp = this.sp; fp = this.fp; pc = this.pc;
+          // enter(), inlined: this is the hottest non-arithmetic path.
+          final int addr = ((int) lv) >>> 1;
+          if (addr >= words.length) throw PbVmError.notEntry(addr);
+          final int ew = words[addr];
+          if ((ew & 0xff) != 9) throw PbVmError.notEntry(addr);      // sinit<<1 | 1
+          final int d = depth;
+          if (d >= maxDepth) throw PbVmError.DEPTH;
+          final int declared = ew >>> 24;
+          if (sp + declared + ((ew >>> 16) & 0xff) + STACK_GUARD > STACK_SIZE) throw PbVmError.STACK_FAULT;
+          while (argc < declared) {
+            stack[sp++] = 0;
+            argc++;
+          }
+          frameFp[d] = fp;
+          frameRet[d] = pc;
+          frameBase[d] = sp - argc;
+          depth = d + 1;
+          fp = sp;
+          final int top = sp + 2 + ((ew >>> 16) & 0xff);
+          while (sp < top) stack[sp++] = 0;
+          pc = addr + 1;
           break;
         }
         case 20: sp--; break;                                                 // pop

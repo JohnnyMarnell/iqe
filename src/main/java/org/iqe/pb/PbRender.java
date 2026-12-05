@@ -271,9 +271,9 @@ public final class PbRender {
   // ── benchmark ───────────────────────────────────────────────────────────────────
 
   private static final String[] DEFAULT_BENCH = {
-    "rainbow melt.bin", "KITT.bin", "color twinkles.bin", "sparkfire.bin", "sound - spectro kalidastrip.bin",
-    "cube fire 3D.bin", "Perlin Kaleidoscope 2D.bin", "0JG-2D_Spiral_Twirls.bin", "fireflies.bin",
-    "honeycomb 2D-3D.bin"
+    "KITT.bin", "0JG-2D_Spiral_Twirls.bin", "Perlin-Simplex_Noise_2D.bin", "Doom_Fire_v2.0_2D.bin",
+    "Coral_Plasma.bin", "sound_-_spectromatrix_optim.bin", "RYB_colors.bin", "Worleynoise2d.bin",
+    "Glittering_Jewels.bin", "Frogger_2D.bin"
   };
 
   private static void bench(String[] args) throws IOException {
@@ -296,7 +296,8 @@ public final class PbRender {
     System.out.printf("%d pixels, map %s, %d timed frames after %d warm-up (%s, %s)%n", base.pixels, base.map,
         base.frames, Math.max(20, base.frames / 2), System.getProperty("java.vm.name"),
         System.getProperty("os.arch"));
-    System.out.printf("%-40s %4s %10s %10s %12s %8s%n", "pattern", "mode", "ms/frame", "fps", "ops/frame", "Mops/s");
+    System.out.println("* median frame time, single thread");
+    System.out.printf("%-40s %4s %10s %10s %12s %8s%n", "pattern", "mode", "ms/frame*", "fps", "ops/frame", "Mops/s");
     float[] freq = new float[32];
     for (String b : bins) {
       byte[] bin = loadBin(b);
@@ -310,14 +311,17 @@ public final class PbRender {
         e.renderFrame(t, argb);
       }
       long ops = 0;
-      long t0 = System.nanoTime();
+      long[] ns = new long[base.frames];
       for (int f = 0; f < base.frames; f++, t += 16.667) {
         fillFreq(freq, f);
         e.setFrequencyData(freq);
+        long t0 = System.nanoTime();
         e.renderFrame(t, argb);
+        ns[f] = System.nanoTime() - t0;
         ops += e.getLastFrameOps();
       }
-      double ms = (System.nanoTime() - t0) / 1e6 / base.frames;
+      java.util.Arrays.sort(ns);
+      double ms = ns[base.frames / 2] / 1e6;   // median frame: robust to a noisy machine
       String name = b.length() > 40 ? b.substring(0, 40) : b;
       System.out.printf("%-40s %3dD %10.3f %10.1f %12d %8.0f%s%n", name, e.activeRenderMode(), ms, 1000 / ms,
           ops / base.frames, ops / base.frames / ms / 1000,

@@ -9,7 +9,7 @@ public final class PbVmError extends RuntimeException {
 
   static final PbVmError BUDGET = new PbVmError("instruction budget exceeded — infinite loop?");
   static final PbVmError DEPTH = new PbVmError("call stack overflow (depth limit)");
-  static final PbVmError STACK_FAULT = new PbVmError("value stack overflow / underflow");
+  static final PbVmError STACK_FAULT = new PbVmError("stack or code address out of range");
 
   public PbVmError(String message) {
     super(message, null, false, false);
