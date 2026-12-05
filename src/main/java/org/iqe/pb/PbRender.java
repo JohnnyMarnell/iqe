@@ -23,7 +23,7 @@ import java.util.Map;
  * <pre>
  *   PbRender --bin X.bin --pixels N [--map none|strip|grid:WxH|cube:N|FILE.json] --frames F --seed S
  *            [--start MS] [--step MS] [--freq a,b,…] [--var name=v] [--control name=v[,v,v]]
- *            [--clock EPOCH_MS] [--brightness B]
+ *            [--clock EPOCH_MS] [--brightness B] [--budget INSTRUCTIONS_PER_FRAME]
  *       one line of lowercase hex RGB (6 digits per pixel) per frame
  *   PbRender --jobs FILE      many renders in one JVM (see scripts/pb-conformance.mjs)
  *   PbRender --bench [--bin X.bin …] [--pixels N] [--map …] [--frames F]
@@ -48,6 +48,7 @@ public final class PbRender {
     final Map<String, double[]> controls = new LinkedHashMap<>();
     long clock = -1;
     double brightness = 1;
+    long budget = 0;
   }
 
   public static void main(String[] args) throws IOException {
@@ -84,7 +85,7 @@ public final class PbRender {
   private static void usage(PrintStream out) {
     out.println("PbRender --bin X.bin --pixels N [--map none|strip|grid:WxH|cube:N|FILE.json] --frames F --seed S");
     out.println("         [--start MS] [--step MS] [--freq a,b,..] [--var name=v] [--control name=v[,v,v]]");
-    out.println("         [--clock EPOCH_MS] [--brightness B]");
+    out.println("         [--clock EPOCH_MS] [--brightness B] [--budget INSTRUCTIONS_PER_FRAME]");
     out.println("    prints one line of hex RGB per frame");
     out.println("PbRender --jobs FILE       batch: one job per line, the same flags, plus --id");
     out.println("PbRender --bench [--bin X.bin ...] [--pixels 10080] [--map grid:420x24] [--frames 200]");
@@ -125,6 +126,7 @@ public final class PbRender {
         case "--freq": j.freq = doubles(args[++i]); break;
         case "--clock": j.clock = Long.parseLong(args[++i]); break;
         case "--brightness": j.brightness = Double.parseDouble(args[++i]); break;
+        case "--budget": j.budget = Long.parseLong(args[++i]); break;
         case "--var":
         case "--control": {
           String kv = args[++i];
@@ -134,6 +136,7 @@ public final class PbRender {
           break;
         }
         case "--bench":
+        case "--all":
           break;
         default:
           throw new IllegalArgumentException("unknown argument: " + a);
@@ -205,6 +208,7 @@ public final class PbRender {
       e.setClock(() -> t);
     }
     e.setBrightness(j.brightness);
+    if (j.budget > 0) e.setFrameBudget(j.budget);
     e.load(bin);
     for (Map.Entry<String, double[]> c : j.controls.entrySet()) e.setControl(c.getKey(), c.getValue());
     return e;
@@ -270,9 +274,9 @@ public final class PbRender {
   // ── benchmark ───────────────────────────────────────────────────────────────────
 
   private static final String[] DEFAULT_BENCH = {
-    "rainbow melt.bin", "KITT.bin", "color twinkles.bin", "sparkfire.bin", "sound - spectro kalidastrip.bin",
-    "cube fire 3D.bin", "Perlin Kaleidoscope 2D.bin", "0JG-2D_Spiral_Twirls.bin", "fireflies.bin",
-    "honeycomb 2D-3D.bin"
+    "KITT.bin", "0JG-2D_Spiral_Twirls.bin", "Perlin-Simplex_Noise_2D.bin", "Doom_Fire_v2.0_2D.bin",
+    "Coral_Plasma.bin", "sound_-_spectromatrix_optim.bin", "RYB_colors.bin", "Worleynoise2d.bin",
+    "Glittering_Jewels.bin", "Frogger_2D.bin"
   };
 
   private static void bench(String[] args) throws IOException {
@@ -285,14 +289,18 @@ public final class PbRender {
     Job base = parseJob(rest.toArray(new String[0]));
     if (!has(args, "--pixels")) base.pixels = 10080;
     if (!has(args, "--map")) base.map = "grid:420x24";
-    if (!has(args, "--frames")) base.frames = 200;
+    final boolean all = has(args, "--all");
+    if (!has(args, "--frames")) base.frames = all ? 30 : 200;
     PbCatalog cat = PbCatalog.load();
+    if (all) for (PbCatalog.Entry en : cat.all()) bins.add(en.bin);
     if (bins.isEmpty()) for (String b : DEFAULT_BENCH) if (cat.get(b) != null) bins.add(b);
+    List<Double> times = new ArrayList<>();
 
     System.out.printf("%d pixels, map %s, %d timed frames after %d warm-up (%s, %s)%n", base.pixels, base.map,
         base.frames, Math.max(20, base.frames / 2), System.getProperty("java.vm.name"),
         System.getProperty("os.arch"));
-    System.out.printf("%-40s %4s %10s %10s %12s %8s%n", "pattern", "mode", "ms/frame", "fps", "ops/frame", "Mops/s");
+    System.out.println("* median frame time, single thread");
+    System.out.printf("%-40s %4s %10s %10s %12s %8s%n", "pattern", "mode", "ms/frame*", "fps", "ops/frame", "Mops/s");
     float[] freq = new float[32];
     for (String b : bins) {
       byte[] bin = loadBin(b);
@@ -306,18 +314,32 @@ public final class PbRender {
         e.renderFrame(t, argb);
       }
       long ops = 0;
-      long t0 = System.nanoTime();
+      long[] ns = new long[base.frames];
       for (int f = 0; f < base.frames; f++, t += 16.667) {
         fillFreq(freq, f);
         e.setFrequencyData(freq);
+        long t0 = System.nanoTime();
         e.renderFrame(t, argb);
+        ns[f] = System.nanoTime() - t0;
         ops += e.getLastFrameOps();
       }
-      double ms = (System.nanoTime() - t0) / 1e6 / base.frames;
+      java.util.Arrays.sort(ns);
+      double ms = ns[base.frames / 2] / 1e6;   // median frame: robust to a noisy machine
       String name = b.length() > 40 ? b.substring(0, 40) : b;
       System.out.printf("%-40s %3dD %10.3f %10.1f %12d %8.0f%s%n", name, e.activeRenderMode(), ms, 1000 / ms,
           ops / base.frames, ops / base.frames / ms / 1000,
           e.getError() != null ? "   ! " + e.getError() : "");
+      times.add(ms);
+    }
+    if (times.size() > 3) {
+      java.util.Collections.sort(times);
+      int n = times.size();
+      long over60 = times.stream().filter(x -> x > 1000.0 / 60).count();
+      long over30 = times.stream().filter(x -> x > 1000.0 / 30).count();
+      System.out.printf("%n%d patterns: median %.2f ms, p90 %.2f ms, p99 %.2f ms, max %.2f ms/frame%n", n,
+          times.get(n / 2), times.get((int) (n * 0.9)), times.get(Math.min(n - 1, (int) (n * 0.99))), times.get(n - 1));
+      System.out.printf("%d (%.1f%%) hold 60 fps on one core, %d (%.1f%%) hold 30 fps%n", n - over60,
+          100.0 * (n - over60) / n, n - over30, 100.0 * (n - over30) / n);
     }
   }
 

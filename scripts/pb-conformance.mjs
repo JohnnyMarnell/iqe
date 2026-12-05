@@ -13,6 +13,9 @@
 //   --tolerance N    per-channel tolerance for "close" (default 2, of 255)
 //   --no-doc         do not rewrite docs/pb-vm-conformance.md
 //   --min-pass PCT   exit 1 if fewer than PCT % of patterns match (default 98)
+//   --frames N       frames per render (default 6; any other value implies --no-doc)
+//   --golden         also rewrite src/test/resources/pixelblaze/golden.json (the JUnit fixtures):
+//                    the reference's frames for a handful of patterns
 //   --verbose        print every non-exact job
 //
 // Nothing is skipped quietly: a pattern the reference cannot run, or that the
@@ -30,7 +33,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 
 const opts = { staff: process.env.STAFF_INFECTION || path.join(repo, '..', 'staff-infection'),
-  only: null, tolerance: 2, doc: true, minPass: 98, verbose: false };
+  only: null, tolerance: 2, doc: true, minPass: 98, verbose: false, frames: 6, golden: false };
 {
   const a = process.argv.slice(2);
   for (let i = 0; i < a.length; i++) {
@@ -40,6 +43,8 @@ const opts = { staff: process.env.STAFF_INFECTION || path.join(repo, '..', 'staf
     else if (a[i] === '--no-doc') opts.doc = false;
     else if (a[i] === '--min-pass') opts.minPass = +a[++i];
     else if (a[i] === '--verbose') opts.verbose = true;
+    else if (a[i] === '--golden') opts.golden = true;
+    else if (a[i] === '--frames') { opts.frames = +a[++i]; opts.doc = opts.doc && opts.frames === 6; }
     else if (a[i] === '-h' || a[i] === '--help') {
       console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n')
         .filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
@@ -169,7 +174,7 @@ for (const p of patterns) {
   let exportsList = [];
   try { exportsList = disasm.parseContainer(new Uint8Array(bytes)).exports.map((x) => x.name); } catch (e) { /* reported by the run */ }
   const has = (n) => exportsList.includes(n);
-  const base = { bin: p.bin, bytes, seed: 20260905, start: 1000, step: 33, frames: 3, freq: null, vars: {}, controls: {} };
+  const base = { bin: p.bin, bytes, seed: 20260905, start: 1000, step: 33, frames: opts.frames, freq: null, vars: {}, controls: {} };
   const add = (cfg, extra) => jobs.push({ ...base, ...extra, cfg, id: p.bin + '\u0001' + cfg });
   add('strip24', { pixels: 24, map: 'strip' });
   add('nomap24', { pixels: 24, map: 'none' });
@@ -343,14 +348,15 @@ if (opts.doc) {
   L.push('explanations for individual patterns live in `scripts/pb-conformance-notes.json`.', '');
   L.push(`- Library: ${catalog.origin}`);
   L.push(`- Reference: staff-infection@${rev}, \`PatternEngine.loadBytecode\` (pb-vm.js) under Node ${process.version}`);
-  L.push(`- Subject: \`org.iqe.pb.PbRender --jobs\` (one JVM), Java ${execFileSync('java', ['-version'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) || ''}`.trim());
+  const jv = (spawnSync('java', ['-version'], { encoding: 'utf8' }).stderr || '').split('\n')[0].trim();
+  L.push('- Subject: `org.iqe.pb.PbRender --jobs` (one JVM), ' + jv);
   L.push(`- Tolerance for "within": ±${opts.tolerance} of 255 per channel. "Exact" is byte-identical frames.`, '');
   L.push('## What is rendered', '');
-  L.push('Every render is 3 frames; `Math.random` is mulberry32 with the same seed on both sides, and the');
+  L.push('Every render is ' + opts.frames + ' frames; `Math.random` is mulberry32 with the same seed on both sides, and the');
   L.push('wall clock is pinned. Each pattern gets:', '');
   L.push('| config | pixels | map | when |');
   L.push('| --- | --- | --- | --- |');
-  L.push('| `strip24` | 24 | `strip` fixture (a 2D map) | always; t = 0, 33, 66 ms |');
+  L.push('| `strip24` | 24 | `strip` fixture (a 2D map) | always; frames 33 ms apart |');
   L.push('| `nomap24` | 24 | none | always |');
   L.push('| `late` | 24 | `strip` | always; frames 1.7 s apart |');
   L.push('| `grid8x6` | 48 | 8×6 zigzag grid | exports render2D or render3D |');
@@ -387,18 +393,60 @@ if (opts.doc) {
   section('Patterns the JS VM cannot run', 'ref-fails',
     'The reference throws, so there is nothing to diff. Where the Java VM renders these, it is doing something the JS VM does not implement (see "Deviations" in `docs/PIXELBLAZE-VM.md`).');
   section(`Within ±${opts.tolerance} but not exact`, 'close', '');
-  const jsRuntimeErr = summary.filter((s) => s.worst === 'exact' && s.rs.some((r) => r.jsErrors || r.javaError));
-  L.push(`## Matching, but faulting on both sides (${jsRuntimeErr.length})`, '');
-  if (jsRuntimeErr.length) {
-    L.push('These produce identical frames, and both VMs report a runtime error while doing it.', '');
-    for (const s of jsRuntimeErr) {
-      const r = s.rs.find((x) => x.jsErrors || x.javaError);
-      L.push(`- ${s.bin} — ${esc(r.javaError || 'JS-side error only')}`);
+  const faulting = summary.filter((s) => s.worst === 'exact' && s.rs.some((r) => r.jsErrors || r.javaError));
+  L.push(`## Matching frames, with a runtime error reported (${faulting.length})`, '');
+  if (faulting.length) {
+    L.push('Identical frames, but at least one VM reported a pattern fault while producing them.', '');
+    L.push('| pattern | JS VM | Java VM | why |');
+    L.push('| --- | --- | --- | --- |');
+    for (const s of faulting) {
+      const rj = s.rs.find((x) => x.jsErrors), rv = s.rs.find((x) => x.javaError);
+      const jsMsg = rj ? ref.get(s.bin + '\u0001' + rj.cfg).errors[0] : '—';
+      L.push(`| ${esc(s.bin)} | ${esc(jsMsg)} | ${esc(rv ? rv.javaError : '—')} | ${esc(noteFor(s.bin))} |`);
     }
     L.push('');
   } else L.push('None.', '');
+  const dark = summary.filter((s) => !s.lit).map((s) => s.bin).sort();
+  L.push(`## Compared black-to-black only (${dark.length})`, '');
+  if (dark.length) {
+    L.push('No render of these lit a pixel on either side, so agreement here says little about them:', '');
+    L.push(dark.map((b) => '`' + b + '`').join(', '), '');
+  }
   fs.writeFileSync(path.join(repo, 'docs/pb-vm-conformance.md'), L.join('\n'));
   console.log('\nwrote docs/pb-vm-conformance.md');
+}
+
+// ── golden fixtures for the JUnit suite ──────────────────────────────────────────
+// Reference frames only — never Java's own output — so the test pins Java to the JS VM.
+const GOLDEN = {
+  'KITT.bin': ['nomap24'],
+  '0JG-2D_Spiral_Twirls.bin': ['grid8x6'],
+  'Blue_Holiday_Candle2d.bin': ['grid8x6', 'nomap24'],          // random + arraySortBy with a non-ordering comparator
+  'Perlin-Simplex_Noise_2D.bin': ['grid8x6', 'controls'],       // perlin, setPalette / paint
+  'Coral_Plasma.bin': ['cube3'],                                // render3D, transforms
+  'sound_-_spectromatrix_optim.bin': ['audio'],                 // frequencyData pushed in
+  'Utility-_Palettes.bin': ['strip24', 'late'],                 // palettes, arrays of arrays
+  'Doom_Fire_v2.0_2D.bin': ['grid8x6'],                         // pickers fired at load, per-frame state
+  'firework_nova.bin': ['cube3', 'late'],
+  '1D_Aurora_Borealis.bin': ['strip24'],
+};
+if (opts.golden) {
+  if (opts.only || opts.frames !== 6) { console.error('--golden needs the full default run'); process.exit(2); }
+  const out = [];
+  for (const j of jobs) {
+    if (!(GOLDEN[j.bin] || []).includes(j.cfg)) continue;
+    const r = ref.get(j.id);
+    if (r.crash || r.loadError) { console.error(`golden: reference failed on ${j.bin} [${j.cfg}]`); process.exit(1); }
+    if (!r.frames.some((f) => /[1-9a-f]/.test(f))) { console.error(`golden: ${j.bin} [${j.cfg}] is all black in the reference — pick another render`); process.exit(1); }
+    out.push({ bin: j.bin, cfg: j.cfg, pixels: j.pixels, map: j.map, frames: j.frames, seed: j.seed, start: j.start,
+      step: j.step, clock: CLOCK_MS, freq: j.freq, vars: j.vars, controls: j.controls, hex: r.frames });
+  }
+  const want = Object.values(GOLDEN).reduce((n, c) => n + c.length, 0);
+  if (out.length !== want) { console.error(`golden: expected ${want} renders, found ${out.length} — a pattern or config is missing`); process.exit(1); }
+  const gp = path.join(repo, 'src/test/resources/pixelblaze/golden.json');
+  fs.mkdirSync(path.dirname(gp), { recursive: true });
+  fs.writeFileSync(gp, JSON.stringify({ note: 'Frames from staff-infection\'s JS VM (node scripts/pb-conformance.mjs --golden). Do not edit.', reference: catalog.origin, renders: out }, null, 1) + '\n');
+  console.log(`wrote ${path.relative(repo, gp)} (${out.length} renders)`);
 }
 
 fs.rmSync(work, { recursive: true, force: true });
