@@ -23,7 +23,7 @@ import java.util.Map;
  * <pre>
  *   PbRender --bin X.bin --pixels N [--map none|strip|grid:WxH|cube:N|FILE.json] --frames F --seed S
  *            [--start MS] [--step MS] [--freq a,b,…] [--var name=v] [--control name=v[,v,v]]
- *            [--clock EPOCH_MS] [--brightness B]
+ *            [--clock EPOCH_MS] [--brightness B] [--budget INSTRUCTIONS_PER_FRAME]
  *       one line of lowercase hex RGB (6 digits per pixel) per frame
  *   PbRender --jobs FILE      many renders in one JVM (see scripts/pb-conformance.mjs)
  *   PbRender --bench [--bin X.bin …] [--pixels N] [--map …] [--frames F]
@@ -48,6 +48,7 @@ public final class PbRender {
     final Map<String, double[]> controls = new LinkedHashMap<>();
     long clock = -1;
     double brightness = 1;
+    long budget = 0;
   }
 
   public static void main(String[] args) throws IOException {
@@ -84,7 +85,7 @@ public final class PbRender {
   private static void usage(PrintStream out) {
     out.println("PbRender --bin X.bin --pixels N [--map none|strip|grid:WxH|cube:N|FILE.json] --frames F --seed S");
     out.println("         [--start MS] [--step MS] [--freq a,b,..] [--var name=v] [--control name=v[,v,v]]");
-    out.println("         [--clock EPOCH_MS] [--brightness B]");
+    out.println("         [--clock EPOCH_MS] [--brightness B] [--budget INSTRUCTIONS_PER_FRAME]");
     out.println("    prints one line of hex RGB per frame");
     out.println("PbRender --jobs FILE       batch: one job per line, the same flags, plus --id");
     out.println("PbRender --bench [--bin X.bin ...] [--pixels 10080] [--map grid:420x24] [--frames 200]");
@@ -125,6 +126,7 @@ public final class PbRender {
         case "--freq": j.freq = doubles(args[++i]); break;
         case "--clock": j.clock = Long.parseLong(args[++i]); break;
         case "--brightness": j.brightness = Double.parseDouble(args[++i]); break;
+        case "--budget": j.budget = Long.parseLong(args[++i]); break;
         case "--var":
         case "--control": {
           String kv = args[++i];
@@ -206,6 +208,7 @@ public final class PbRender {
       e.setClock(() -> t);
     }
     e.setBrightness(j.brightness);
+    if (j.budget > 0) e.setFrameBudget(j.budget);
     e.load(bin);
     for (Map.Entry<String, double[]> c : j.controls.entrySet()) e.setControl(c.getKey(), c.getValue());
     return e;

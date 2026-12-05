@@ -204,13 +204,39 @@ sequencer / playlist calls return 0.
 
 ## Performance
 
-`just pb-bench` — 10,080 pixels (the 24×420 ceiling, `grid:420x24`), single thread, median frame.
-The interpreter runs roughly 90–160 M instructions/s on the OCI box's Ampere core (a noisy,
-shared 4-core VM); an Apple-silicon laptop should be 2–3× that. Numbers from that box are in the
-PR / hand-off notes; rerun `just pb-bench --all` on the show machine for the real picture.
-A frame costs `instructions per pixel × pixels`, so the patterns that miss 60 fps are the ones
-doing hundreds of instructions per pixel (nested loops over emitters per pixel: Worley noise,
-Glittering Jewels, Frogger). Options if those matter: render them on a coarser pixel subset,
-split the pixel loop across threads (one `PbEngine` is single-threaded, but pure `render()`
-calls with no shared mutable state could be partitioned), or add superinstructions for the
-common `gload / payload / binary-op` sequences.
+`just pb-bench` — 10,080 pixels (the 24×420 ceiling, `grid:420x24`), single thread, median frame
+time. Measured 2026-12-05 on the OCI box (Ampere aarch64, OpenJDK 17) **while other jobs had the
+machine at load 4–8 on 4 cores**, so treat these as pessimistic; an idle run of the same build
+earlier that day was 25–40 % faster, and an Apple-silicon laptop should be 2–3× faster again.
+Rerun `just pb-bench --all` on the show machine for the real picture.
+
+| pattern | mode | ms/frame | fps | instructions/frame |
+| --- | --- | ---: | ---: | ---: |
+| KITT | 1D | 3.7 | 271 | 0.45 M |
+| Doom Fire v2.0 2D | 2D | 3.8 | 265 | 0.43 M |
+| Perlin-Simplex Noise 2D | 2D | 6.3 | 160 | 0.74 M |
+| Coral Plasma | 3D | 8.6 | 116 | 0.55 M |
+| sound - spectromatrix optim | 2D | 8.7 | 115 | 0.89 M |
+| 0JG 2D Spiral Twirls | 2D | 9.8 | 102 | 1.18 M |
+| RYB colors | 2D | 37.8 | 26 | 4.4 M |
+| Worleynoise2d | 2D | 101 | 10 | 11.5 M |
+| Glittering Jewels | 1D | 164 | 6 | 21.2 M |
+| Frogger 2D | 2D | 914 | 1 | 83.8 M |
+
+Whole library (`--all`, 503 patterns): idle box — median 5.3 ms, p90 14.7 ms, p99 42.7 ms;
+92.0 % hold 60 fps and 98.6 % hold 30 fps on one core. Loaded box — median 6.8 ms, p90 20.8 ms;
+83.7 % / 96.0 %.
+
+The interpreter runs roughly 90–160 M instructions/s there. A frame costs `instructions per
+pixel × pixels`, so the patterns that miss 60 fps are the ones doing hundreds of instructions per
+pixel — a loop over every emitter for every pixel (Worley noise, Glittering Jewels, Frogger).
+
+Two bundled patterns do not survive 10,080 pixels at all: **Crosstown Traffic 2D** and **Cca
+Prototype** grow faster than linearly with the pixel count (they assume a small square matrix)
+and are stopped by the frame budget — at 1,024 pixels Crosstown takes 6 M instructions a frame,
+at 10,080 neither finishes a frame in 120 M. They would be as slow in any VM; the budget is what
+keeps them from hanging the LX thread.
+
+If the heavy ones matter: render them for a coarser pixel subset, raise `setFrameBudget` and
+accept the frame rate, split the pixel loop across engines/threads, or add superinstructions for
+the common `gload / payload / binary-op` sequences (not done).
