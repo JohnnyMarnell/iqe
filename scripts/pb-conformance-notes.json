@@ -1,0 +1,3 @@
+{
+ "Slime_mold_palette.bin": "Calls mapPixels(fn) from beforeRender. The JS VM passes the function reference through its float bridge, so pixelblaze-api.js receives a number and throws \"fn is not a function\" every frame; the Java VM implements mapPixels. The frames still agree in these renders because the remap only matters after a trigger."
+}

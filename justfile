@@ -478,6 +478,34 @@ pb-emu-2d:
         print(f'{p["name"]:50} {p["source"]:16} {",".join(c["fn"] for c in p.get("controls", []))}')
     print(f"{len(rows)} canonical 2D patterns")
 
+# ── Pixelblaze bytecode VM in Java (org.iqe.pb) — docs/PIXELBLAZE-VM.md ───────
+# LX runs staff-infection's compiled pattern library natively; the library is
+# bundled in the jar (src/main/resources/pixelblaze/vm/library.zip).
+
+# Regenerate the bundled pattern library from a staff-infection checkout.
+# `just pb-sync --check` only reports whether it is out of date.
+[doc("Regenerate the bundled Pixelblaze pattern library from staff-infection.")]
+pb-sync *args:
+    STAFF_INFECTION={{STAFF}} node scripts/pb-sync-library.mjs {{args}}
+
+# Every bundled pattern, rendered by Node's JS VM and by the Java VM, diffed.
+# Rewrites docs/pb-vm-conformance.md; --golden also refreshes the JUnit fixtures.
+[doc("Differential test: Java Pixelblaze VM vs staff-infection's JS VM, every pattern.")]
+pb-conformance *args:
+    STAFF_INFECTION={{STAFF}} node scripts/pb-conformance.mjs {{args}}
+
+# Ex: just pb-render --bin KITT --pixels 24 --frames 3 --seed 1
+# Ex: just pb-render --list "fire AND 2D"
+[doc("Headless Pixelblaze render / catalog listing (PbRender; --help for flags).")]
+pb-render *args:
+    scripts/pb-render.sh {{args}}
+
+# Ex: just pb-bench            (ten patterns at 10,080 px)
+# Ex: just pb-bench --all      (the whole library, with percentiles)
+[doc("Benchmark the Java Pixelblaze VM: ms/frame at 10,080 pixels.")]
+pb-bench *args:
+    scripts/pb-render.sh --bench {{args}}
+
 # ── Video prep for VideoPattern (src/scripts) ────────────────────────────────
 # Needs `just venv-video`. Outputs go next to the input unless -o given.
 
@@ -520,3 +548,42 @@ kill-ports:
 # Open the docs index.
 docs:
     @ls -1 docs/ README.md CLAUDE.md PIXELBLAZE_FLEET.md NETWORKING-NOTES.md SPEED_CONTROL_README.md
+
+# ── Venues: DMX fixtures, the Hex House project, Pixelblaze ─────────────────
+# docs/VENUE-DMX.md is the whole story; docs/PIXELBLAZE-VM.md the Pixelblaze half.
+
+DMX_DIR := env_var_or_default("DMX_DIR", justfile_directory() + "/../projects/dmx")
+
+# Ex: just hexhouse-sync
+# Ex: DMX_DIR=~/src/projects/dmx just hexhouse-sync
+[doc("Pull the venue's fixtures from its patch (hex.yaml): DMX profiles + structure. Then `just hexhouse-project`.")]
+hexhouse-sync *args:
+    python3 scripts/venue_sync.py --dmx {{DMX_DIR}} {{args}}
+
+# Ex: just hexhouse-project
+# Ex: just hexhouse-project --no-pixelblaze
+[doc("Write Projects/hexhouse.lxp: venues/hexhouse_mix.py laid over the venue's fixtures.")]
+hexhouse-project *args:
+    python3 venues/hexhouse_mix.py {{args}}
+
+# Ex: just hexhouse            (the engine must be listening: `just engine --ingress-port 6454` in dmx)
+# Ex: IQE_DMX_TARGET=127.0.0.1:16454 just hexhouse     (straight at an emulator on another port)
+# Ex: IQE_AUDIO_INPUT=BlackHole just hexhouse          (pick LX's audio input by name)
+[doc("Run the Hex House project in the LX GUI.")]
+hexhouse: (lx "hexhouse.lxp")
+
+# Ex: just dmx-wire-test
+[doc("Real engine, headless: are DmxFixture's bytes on the wire right? (colour, dimmer, pan/tilt, safe values)")]
+dmx-wire-test *args:
+    python3 scripts/dmx_wire_test.py {{args}}
+
+# Ex: just venue-demo --song ~/Documents/media/5NV6Rdv1a3I.m4a --start 20 --duration 150 --out /tmp/venue-demo
+# Ex: just venue-demo --song song.m4a --direct           (LX straight to the emulator, no engine)
+[doc("Record the LX GUI and the venue emulator side by side, with sound (Xvfb + private PulseAudio; Linux).")]
+venue-demo *args:
+    python3 scripts/record/venue_demo.py {{args}}
+
+# Ex: just pb-room-eval venues/hexhouse.structure.lxp | sort -t'|' -k6 -rn | head -40
+[doc("Score every Pixelblaze library pattern on a venue's real layout (which ones suit this room?).")]
+pb-room-eval *args:
+    java -cp {{LX_JAR}}:{{VENDOR_JAR}} org.iqe.pb.PbRoomEval {{args}}

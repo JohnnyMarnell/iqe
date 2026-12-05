@@ -79,6 +79,7 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
                 PBAudio1.class,
                 PBFireworkNova.class,
                 PixelBlazeBlowser.class,
+                org.iqe.pattern.pixelblaze.PixelblazeVmPattern.class,
                 PixelblazePatterns.PBTemp.class,
 
                 DiagnosticColorCyclePattern.class,
@@ -93,6 +94,12 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
         lx.registry.addFixture(SpatialAveragingParCanFixture.class);
         
         lx.registry.addEffect(MindshowEffect.class);
+
+        // Conventional DMX fixtures (pars, bars, moving heads, matrix panels)
+        // described by profile; one Art-Net packet per universe for all of them.
+        lx.registry.addFixture(org.iqe.dmx.DmxFixture.class);
+        lx.registry.addEffect(org.iqe.dmx.Movers.class);
+        lx.addOutput(new org.iqe.dmx.DmxOutput(lx));
 
         initializeAutopilot();
 
@@ -243,6 +250,7 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
     public void projectOpen() {
         LOG.info("Project open, dumping OSC state for clients");
         Audio.get().osc.refresh();
+        AudioInputSelect.apply(lx);
 
         LOG.info("LX number of mixer channels {}", lx.engine.mixer.getChannels().size());
         lx.engine.mixer.getChannels().forEach(c -> LOG.info("Adding listener that never fires for channel name: {}", c.label.getString()));
@@ -449,12 +457,15 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
     public void initializeUI(LXStudio lx, LXStudio.UI ui) {
         LXStudio.Registry registry = (LXStudio.Registry) lx.registry;
         registry.addUIDeviceControls(UIPixelblazePattern.class);
+        registry.addUIDeviceControls(org.iqe.pattern.pixelblaze.UIPixelblazeVm.class);
     }
 
     @Override
     public void onUIReady(LXStudio lx, LXStudio.UI ui) {
         new UIAutopilot(ui, this.autopilot, ui.leftPane.global.getContentWidth())
                 .addToContainer(ui.leftPane.global, 0);
+        UiPump.install(ui);
+        org.iqe.dmx.RoomViewLayer.install(lx, ui);
     }
 
     @Override

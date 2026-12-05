@@ -17,7 +17,47 @@
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
     <junit.version>5.10.1</junit.version>
+    <!-- JavaCV natives; the profiles below pick the right one per OS/arch -->
+    <javacpp.platform>macosx-arm64</javacpp.platform>
+    <lwjgl.version>3.3.1</lwjgl.version>
   </properties>
+
+  <!--
+    vendor/glxstudio.jar (Chromatik 0.4.2) bundles LWJGL 3.3.1 with macOS arm64
+    natives only. On Linux the same LWJGL version's natives come from Maven
+    Central and ride in the fat jar, so `just lx` opens the GUI there too
+    (bgfx on OpenGL; under Xvfb that is Mesa's software renderer).
+  -->
+  <profiles>
+    <profile>
+      <id>linux-arm64</id>
+      <activation><os><family>unix</family><name>Linux</name><arch>aarch64</arch></os></activation>
+      <properties>
+        <javacpp.platform>linux-arm64</javacpp.platform>
+        <lwjgl.natives>natives-linux-arm64</lwjgl.natives>
+      </properties>
+    </profile>
+    <profile>
+      <id>linux-x86_64</id>
+      <activation><os><family>unix</family><name>Linux</name><arch>amd64</arch></os></activation>
+      <properties>
+        <javacpp.platform>linux-x86_64</javacpp.platform>
+        <lwjgl.natives>natives-linux</lwjgl.natives>
+      </properties>
+    </profile>
+    <profile>
+      <id>lwjgl-linux-natives</id>
+      <activation><os><family>unix</family><name>Linux</name></os></activation>
+      <dependencies>
+        <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl</artifactId><version>${lwjgl.version}</version><classifier>${lwjgl.natives}</classifier><exclusions><exclusion><groupId>org.lwjgl</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-bgfx</artifactId><version>${lwjgl.version}</version><classifier>${lwjgl.natives}</classifier><exclusions><exclusion><groupId>org.lwjgl</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-glfw</artifactId><version>${lwjgl.version}</version><classifier>${lwjgl.natives}</classifier><exclusions><exclusion><groupId>org.lwjgl</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-nanovg</artifactId><version>${lwjgl.version}</version><classifier>${lwjgl.natives}</classifier><exclusions><exclusion><groupId>org.lwjgl</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-stb</artifactId><version>${lwjgl.version}</version><classifier>${lwjgl.natives}</classifier><exclusions><exclusion><groupId>org.lwjgl</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-tinyfd</artifactId><version>${lwjgl.version}</version><classifier>${lwjgl.natives}</classifier><exclusions><exclusion><groupId>org.lwjgl</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+      </dependencies>
+    </profile>
+  </profiles>
 
   <dependencies>
     <dependency>
@@ -72,7 +112,7 @@
       <groupId>org.bytedeco</groupId>
       <artifactId>ffmpeg</artifactId>
       <version>6.0-1.5.9</version>
-      <classifier>macosx-arm64</classifier>
+      <classifier>${javacpp.platform}</classifier>
     </dependency>
     
     <!-- OpenCV bindings for macOS ARM64 only (if needed) -->
@@ -80,7 +120,7 @@
       <groupId>org.bytedeco</groupId>
       <artifactId>opencv</artifactId>
       <version>4.7.0-1.5.9</version>
-      <classifier>macosx-arm64</classifier>
+      <classifier>${javacpp.platform}</classifier>
     </dependency>
 
 

@@ -1,0 +1,63 @@
+{
+  "id": "adj-saber-spot-rgbl-m8",
+  "label": "American DJ Saber Spot RGBL (Mode 8)",
+  "channels": 8,
+  "layout": [
+    {
+      "offset": 1,
+      "name": "red",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 2,
+      "name": "green",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 3,
+      "name": "blue",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 4,
+      "name": "lime",
+      "cls": "color",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 5,
+      "name": "strobe",
+      "cls": "forbidden",
+      "safe": 0,
+      "max": 31
+    },
+    {
+      "offset": 6,
+      "name": "dimmer",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 7,
+      "name": "dimmer_fine",
+      "cls": "intensity",
+      "safe": 0,
+      "max": 255
+    },
+    {
+      "offset": 8,
+      "name": "dimmer_curve",
+      "cls": "static",
+      "safe": 0,
+      "max": 20
+    }
+  ]
+}
