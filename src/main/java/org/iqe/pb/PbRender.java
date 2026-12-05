@@ -134,6 +134,7 @@ public final class PbRender {
           break;
         }
         case "--bench":
+        case "--all":
           break;
         default:
           throw new IllegalArgumentException("unknown argument: " + a);
@@ -285,9 +286,12 @@ public final class PbRender {
     Job base = parseJob(rest.toArray(new String[0]));
     if (!has(args, "--pixels")) base.pixels = 10080;
     if (!has(args, "--map")) base.map = "grid:420x24";
-    if (!has(args, "--frames")) base.frames = 200;
+    final boolean all = has(args, "--all");
+    if (!has(args, "--frames")) base.frames = all ? 30 : 200;
     PbCatalog cat = PbCatalog.load();
+    if (all) for (PbCatalog.Entry en : cat.all()) bins.add(en.bin);
     if (bins.isEmpty()) for (String b : DEFAULT_BENCH) if (cat.get(b) != null) bins.add(b);
+    List<Double> times = new ArrayList<>();
 
     System.out.printf("%d pixels, map %s, %d timed frames after %d warm-up (%s, %s)%n", base.pixels, base.map,
         base.frames, Math.max(20, base.frames / 2), System.getProperty("java.vm.name"),
@@ -318,6 +322,17 @@ public final class PbRender {
       System.out.printf("%-40s %3dD %10.3f %10.1f %12d %8.0f%s%n", name, e.activeRenderMode(), ms, 1000 / ms,
           ops / base.frames, ops / base.frames / ms / 1000,
           e.getError() != null ? "   ! " + e.getError() : "");
+      times.add(ms);
+    }
+    if (times.size() > 3) {
+      java.util.Collections.sort(times);
+      int n = times.size();
+      long over60 = times.stream().filter(x -> x > 1000.0 / 60).count();
+      long over30 = times.stream().filter(x -> x > 1000.0 / 30).count();
+      System.out.printf("%n%d patterns: median %.2f ms, p90 %.2f ms, p99 %.2f ms, max %.2f ms/frame%n", n,
+          times.get(n / 2), times.get((int) (n * 0.9)), times.get(Math.min(n - 1, (int) (n * 0.99))), times.get(n - 1));
+      System.out.printf("%d (%.1f%%) hold 60 fps on one core, %d (%.1f%%) hold 30 fps%n", n - over60,
+          100.0 * (n - over60) / n, n - over30, 100.0 * (n - over30) / n);
     }
   }
 

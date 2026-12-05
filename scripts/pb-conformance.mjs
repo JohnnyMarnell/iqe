@@ -13,6 +13,7 @@
 //   --tolerance N    per-channel tolerance for "close" (default 2, of 255)
 //   --no-doc         do not rewrite docs/pb-vm-conformance.md
 //   --min-pass PCT   exit 1 if fewer than PCT % of patterns match (default 98)
+//   --frames N       frames per render (default 6; any other value implies --no-doc)
 //   --verbose        print every non-exact job
 //
 // Nothing is skipped quietly: a pattern the reference cannot run, or that the
@@ -30,7 +31,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 
 const opts = { staff: process.env.STAFF_INFECTION || path.join(repo, '..', 'staff-infection'),
-  only: null, tolerance: 2, doc: true, minPass: 98, verbose: false };
+  only: null, tolerance: 2, doc: true, minPass: 98, verbose: false, frames: 6 };
 {
   const a = process.argv.slice(2);
   for (let i = 0; i < a.length; i++) {
@@ -40,6 +41,7 @@ const opts = { staff: process.env.STAFF_INFECTION || path.join(repo, '..', 'staf
     else if (a[i] === '--no-doc') opts.doc = false;
     else if (a[i] === '--min-pass') opts.minPass = +a[++i];
     else if (a[i] === '--verbose') opts.verbose = true;
+    else if (a[i] === '--frames') { opts.frames = +a[++i]; opts.doc = opts.doc && opts.frames === 6; }
     else if (a[i] === '-h' || a[i] === '--help') {
       console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n')
         .filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
@@ -169,7 +171,7 @@ for (const p of patterns) {
   let exportsList = [];
   try { exportsList = disasm.parseContainer(new Uint8Array(bytes)).exports.map((x) => x.name); } catch (e) { /* reported by the run */ }
   const has = (n) => exportsList.includes(n);
-  const base = { bin: p.bin, bytes, seed: 20260905, start: 1000, step: 33, frames: 3, freq: null, vars: {}, controls: {} };
+  const base = { bin: p.bin, bytes, seed: 20260905, start: 1000, step: 33, frames: opts.frames, freq: null, vars: {}, controls: {} };
   const add = (cfg, extra) => jobs.push({ ...base, ...extra, cfg, id: p.bin + '\u0001' + cfg });
   add('strip24', { pixels: 24, map: 'strip' });
   add('nomap24', { pixels: 24, map: 'none' });
@@ -346,11 +348,11 @@ if (opts.doc) {
   L.push(`- Subject: \`org.iqe.pb.PbRender --jobs\` (one JVM), Java ${execFileSync('java', ['-version'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) || ''}`.trim());
   L.push(`- Tolerance for "within": ±${opts.tolerance} of 255 per channel. "Exact" is byte-identical frames.`, '');
   L.push('## What is rendered', '');
-  L.push('Every render is 3 frames; `Math.random` is mulberry32 with the same seed on both sides, and the');
+  L.push('Every render is ' + opts.frames + ' frames; `Math.random` is mulberry32 with the same seed on both sides, and the');
   L.push('wall clock is pinned. Each pattern gets:', '');
   L.push('| config | pixels | map | when |');
   L.push('| --- | --- | --- | --- |');
-  L.push('| `strip24` | 24 | `strip` fixture (a 2D map) | always; t = 0, 33, 66 ms |');
+  L.push('| `strip24` | 24 | `strip` fixture (a 2D map) | always; frames 33 ms apart |');
   L.push('| `nomap24` | 24 | none | always |');
   L.push('| `late` | 24 | `strip` | always; frames 1.7 s apart |');
   L.push('| `grid8x6` | 48 | 8×6 zigzag grid | exports render2D or render3D |');

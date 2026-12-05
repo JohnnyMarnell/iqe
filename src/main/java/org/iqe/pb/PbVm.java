@@ -391,15 +391,60 @@ public final class PbVm {
     System.arraycopy(src, 0, a, 0, n);
   }
 
-  /** Sort a snapshot with the VM comparator at {@code addr}, then write it back (V8 does the same). */
+  /**
+   * Sort a snapshot with the VM comparator at {@code addr}, then write it back (V8 does the same).
+   *
+   * <p>Patterns pass comparators that are not real orderings (returning only -1 / 0, say), and then
+   * the result depends on the exact sequence of comparisons. Below 64 elements this reproduces
+   * V8's TimSort call for call — at that size it is one run: count-and-reverse the initial run,
+   * then binary insertion. From 64 up it is a plain stable merge sort: identical to V8 for a
+   * consistent comparator, not guaranteed for an inconsistent one.
+   */
   private void sortBy(int id, int addr) {
     long[] a = heap[id];
     int n = a.length;
     if (n < 2) return;
-    long[] src = a.clone(), tmp = new long[n];
-    mergeSort(src, tmp, 0, n, addr);
+    long[] src = a.clone();
+    if (n < 64) {
+      v8SmallSort(src, addr);
+    } else {
+      mergeSort(src, new long[n], 0, n, addr);
+    }
     a = heap[id];
     System.arraycopy(src, 0, a, 0, Math.min(n, a.length));
+  }
+
+  /** V8 array-sort.tq for n &lt; 64: CountAndMakeRun, then BinaryInsertionSort over the rest. */
+  private void v8SmallSort(long[] a, int addr) {
+    final int n = a.length;
+    int run = 2;
+    final boolean descending = cmp(a[1], a[0], addr) < 0;
+    long prev = a[1];
+    for (int idx = 2; idx < n; idx++) {
+      final long cur = a[idx];
+      final int order = cmp(cur, prev, addr);
+      if (descending ? order >= 0 : order < 0) break;
+      prev = cur;
+      run++;
+    }
+    if (descending) {
+      for (int lo = 0, hi = run - 1; lo < hi; lo++, hi--) {
+        final long t = a[lo];
+        a[lo] = a[hi];
+        a[hi] = t;
+      }
+    }
+    for (int start = run; start < n; start++) {
+      int left = 0, right = start;
+      final long pivot = a[right];
+      while (left < right) {
+        final int mid = left + ((right - left) >> 1);
+        if (cmp(pivot, a[mid], addr) < 0) right = mid;
+        else left = mid + 1;
+      }
+      for (int p2 = start; p2 > left; p2--) a[p2] = a[p2 - 1];
+      a[left] = pivot;
+    }
   }
 
   private int cmp(long x, long y, int addr) {
