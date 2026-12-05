@@ -204,7 +204,7 @@ def main() -> int:
     chrome = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome")))
     if not chrome:
         raise SystemExit("no Playwright Chromium under ~/.cache/ms-playwright")
-    for tool in ("Xvfb", "pulseaudio", "pactl", "ffmpeg", "java", "bun"):
+    for tool in ("Xvfb", "pulseaudio", "pactl", "ffmpeg", "java", "bun", "xdotool"):
         if not shutil.which(tool):
             raise SystemExit(f"{tool} is not on PATH")
 
@@ -272,6 +272,14 @@ def main() -> int:
                                          headers={"content-type": "application/json"})
             urllib.request.urlopen(req, timeout=5).read()
 
+        # The engine's 40 Hz clock is what the emulator's wire checks time. On a
+        # small box the software-rendered LX window can starve it for a tick;
+        # where sudo is free, give the venue's two processes priority.
+        for name, proc in rig.procs:
+            if name in ("engine", "emulator"):
+                subprocess.run(["sudo", "-n", "renice", "-n", "-10", "-g", str(proc.pid)],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
         # --- LX, in a scratch working directory ----------------------------------
         home = work / "lx"
         home.mkdir()
@@ -302,6 +310,18 @@ def main() -> int:
                 raise SystemExit(f"LX exited early: see {out / 'lx.log'}")
             return "Project loaded successfully" in (out / "lx.log").read_text(errors="replace")
 
+        # GLX reads the X clipboard on every UI frame, and on Linux that read can
+        # sleep until the NEXT X event reaches the window (GLFW waits on the
+        # socket for a reply that bgfx's render thread, sharing the connection,
+        # has already taken off it). Nothing else sends this window events, so
+        # the UI repainted once every ~7 s. A pointer that moves one pixel back
+        # and forth, 25 times a second, is a steady supply of events.
+        wiggle: list[str] = []
+        for _ in range(int((a.duration + a.warmup + 240) / 0.08)):
+            wiggle += ["mousemove", str(a.split - 4), str(height - 3), "sleep", "0.04",
+                       "mousemove", str(a.split - 3), str(height - 3), "sleep", "0.04"]
+        rig.spawn("pointer", ["xdotool", *wiggle], out / "pointer.log", env=env)
+
         until("LX to load the project", lx_ready, 180)
         time.sleep(a.warmup)
 
@@ -309,8 +329,8 @@ def main() -> int:
         video = out / "venue-demo.mp4"
         ff = rig.spawn("ffmpeg", [
             "nice", "-n", "5", "ffmpeg", "-y", "-loglevel", "warning",
-            "-f", "x11grab", "-framerate", "30", "-video_size", f"{a.split}x{height}", "-i", f":{display}",
-            "-f", "x11grab", "-framerate", "30", "-video_size", f"{width - a.split}x{height}", "-i", f":{display2}",
+            "-f", "x11grab", "-draw_mouse", "0", "-framerate", "30", "-video_size", f"{a.split}x{height}", "-i", f":{display}",
+            "-f", "x11grab", "-draw_mouse", "0", "-framerate", "30", "-video_size", f"{width - a.split}x{height}", "-i", f":{display2}",
             "-f", "pulse", "-i", "rec.monitor",
             "-filter_complex", "[0:v][1:v]hstack=inputs=2[v]", "-map", "[v]", "-map", "2:a",
             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "15", "-pix_fmt", "yuv420p",
