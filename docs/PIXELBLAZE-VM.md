@@ -26,6 +26,32 @@ no network — the library is inside the iqe jar.
 | `PbRandom` | Seedable `random()` source (mulberry32, same sequence as Node's test seed). |
 | `PbVmError` | A pattern fault. Stackless. |
 
+## In LX: the "Pixelblaze" pattern
+
+`org.iqe.pattern.pixelblaze.PixelblazeVmPattern` (category Pixelblaze) is the engine as an LX pattern, with
+`UIPixelblazeVm` as its device panel.
+
+- **Browsing.** The panel's left half is the library: a search box (the gallery's syntax — words, "phrases",
+  AND OR NOT), a dimension filter, a Sound filter, and the matches most popular first; click to load. `Prev` /
+  `Next` are trigger parameters stepping through whatever the search matches, so a MIDI pad or OSC
+  (`…/pattern/N/next`) can walk the library. The choice is the string parameter `pattern`, saved by **name**.
+- **Controls.** Fixed parameters, relabelled per pattern: sliders → `k1`…`k8`, toggles → `t1`…`t4`, triggers →
+  `trig1`/`trig2`, an hsv/rgb picker → `color`. Fixed, so they can be MIDI-mapped and modulated; a new pattern
+  starts with knobs centred, a loaded project keeps the values it saved.
+- **Sound.** Every frame the sensor-board variables are filled from LX's own audio input: `lx.engine.audio.meter`'s
+  FFT folded into the board's 32 bands (|X|/N, the meter's Gain knob applied), an automatic gain easing the
+  loudest band toward half scale (down 12 dB/s, up 3 dB/s, held through silence), then `Gain` as a trim.
+  `energyAverage`, `maxFrequency` and `maxFrequencyMagnitude` follow from the same bins.
+- **Map.** `Map` picks which model axes are the pattern's x/y(/z): Auto (the plane the model lies in), X-Z (a
+  ceiling), X-Y, Z-Y, 3D, or Index (no map). Each axis is normalised to 0..1 on its own, as a Pixelblaze map is.
+- `Speed` scales the pattern's clock, `Level` its brightness. A faulting pattern goes black and says why in the panel.
+
+`just pb-room-eval <project.lxp>` scores every 2D/3D/sound pattern on a venue's real fixture positions — that is
+how `venues/hexhouse_pixelblaze.py`'s list was chosen.
+
+The old `PixelBlazeBlowser` (Nashorn + glue.js, a partial API, patterns saved by index) is still registered so
+existing projects load; new work should use this one.
+
 ## Bytecode
 
 ```
