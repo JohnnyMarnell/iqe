@@ -52,12 +52,12 @@ def pixelblaze_channel(p: Project) -> None:
         if i < len(LOOKS):
             order.append(LOOKS[i])
     p.channel("Pixelblaze", [pb(name, speed, **extra) for name, speed, extra in order],
-              blend="normal", fader=0.0, autocycle_s=22.0, transition_s=4.0)
+              blend="normal", fader=0.0, autocycle_s=30.0, transition_s=4.0)
     index = len(p.channels)
     # The show breathes between two worlds: LX's colour × texture, and
     # Pixelblaze over the top of it. A slow LFO rides the Pixelblaze fader —
     # bipolar and wider than the fader, so it rests at each end.
-    look = lfo("LX <-> Pixelblaze", 84.0, wave=0, phase=0.75)
+    look = lfo("LX <-> Pixelblaze", 120.0, wave=0, phase=0.75)
     p.modulate(look, f"/mixer/channel/{index}/fader", 0.9, polarity=1)
     p.channels[index - 1]["parameters"]["fader"] = 0.5
     p.focus_channel = index - 1

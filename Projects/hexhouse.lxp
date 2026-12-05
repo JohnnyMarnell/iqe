@@ -1529,7 +1529,7 @@
        "label": "Spectrum",
        "fader": 0.0,
        "enabled": true,
-       "blendMode": 0,
+       "blendMode": 1,
        "autoCycleEnabled": false,
        "autoCycleMode": 0,
        "transitionEnabled": false,
@@ -1582,7 +1582,7 @@
        "autoCycleMode": 0,
        "transitionEnabled": true,
        "focusedPattern": 0,
-       "autoCycleTimeSecs": 22.0,
+       "autoCycleTimeSecs": 30.0,
        "transitionTimeSecs": 4.0
       },
       "children": {},
@@ -2093,8 +2093,8 @@
        "loop": true,
        "tempoSync": false,
        "clockMode": 1,
-       "periodFast": 84000.0,
-       "periodSlow": 84000.0,
+       "periodFast": 120000.0,
+       "periodSlow": 120000.0,
        "wave": 0,
        "phase": 0.75
       },

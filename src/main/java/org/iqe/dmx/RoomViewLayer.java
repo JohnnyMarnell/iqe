@@ -25,7 +25,8 @@ public final class RoomViewLayer {
     view.addToContainer(layer);
     layer.setVisible(false);
     ui.addLayer(layer);
-    lx.engine.addLoopTask(deltaMs -> {
+    // On the UI thread: the engine's thread must never move or show a layer.
+    org.iqe.UiPump.add(deltaMs -> {
       // Follow the preview pane (window resizes, panes collapsing) and the model.
       float x = ui.preview.getX(), y = ui.preview.getY(), w = ui.preview.getWidth(), h = ui.preview.getHeight();
       if (x != layer.getX() || y != layer.getY() || w != layer.getWidth() || h != layer.getHeight()) {
@@ -36,6 +37,9 @@ public final class RoomViewLayer {
       boolean show = mode.equals("on") || view.hasFixtures();
       if (show != layer.isVisible()) {
         layer.setVisible(show);
+      }
+      if (show) {
+        view.redraw();
       }
     });
   }

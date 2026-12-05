@@ -12,7 +12,7 @@ One screen, two windows, one clock:
 
            LX --Art-Net--> engine ingress --limiter--> mirror --> emulator
 
-It needs no screen and no sound card: Xvfb is the display, a private
+It needs no screen and no sound card: Xvfb is the display (one per window), a private
 PulseAudio null sink is the sound card (the song plays into it, Java Sound
 captures it back through ALSA's pulse plugin, ffmpeg records its monitor), and
 ffmpeg grabs picture and sound in ONE process so they share a clock.
@@ -34,6 +34,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 import urllib.request
 from pathlib import Path
@@ -60,7 +61,9 @@ def parse() -> argparse.Namespace:
                    help="LX straight to the emulator, no engine: the raw bytes, unlimited")
     p.add_argument("--warmup", type=float, default=25, help="seconds to let LX load before the song starts")
     p.add_argument("--keep", action="store_true", help="keep the work directory")
-    p.add_argument("--script", help="JSON file of timed OSC messages: [{\"t\": 12, \"osc\": \"/lx/...\", \"args\": [1]}]")
+    p.add_argument("--script", help="JSON timeline: [{\"t\": 12, \"osc\": \"/lx/...\", \"args\": [1]}, {\"t\": 0, \"caption\": \"...\"}] — "
+                                    "OSC goes to LX through IQE's bridge; captions are burnt into the video")
+    p.add_argument("--osc-port", type=int, default=3232, help="IQE's OSC-in (forwards to LX)")
     return p.parse_args()
 
 
@@ -108,9 +111,9 @@ def http_ok(url: str) -> bool:
         return r.status == 200
 
 
-def free_display() -> int:
+def free_display(skip: int = -1) -> int:
     for n in range(120, 160):
-        if not os.path.exists(f"/tmp/.X11-unix/X{n}") and not os.path.exists(f"/tmp/.X{n}-lock"):
+        if n != skip and not os.path.exists(f"/tmp/.X11-unix/X{n}") and not os.path.exists(f"/tmp/.X{n}-lock"):
             return n
     raise SystemExit("no free X display in :120-:159")
 
@@ -136,6 +139,49 @@ def osc_send(port: int, address: str, args: list) -> None:
     msg = pad(address.encode()) + pad(tags.encode()) + payload
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         s.sendto(msg, ("127.0.0.1", port))
+
+
+def frozen_runs(video: Path, lx_width: int, height: int, min_seconds: int = 4) -> list[tuple[int, int]]:
+    """Stretches where the LX window did not change at all, one frame a second.
+    A live LX window always changes (the room view, the meters, the LFOs)."""
+    import hashlib
+
+    w, h = 80, 72
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video),
+                          "-vf", f"fps=1,crop={lx_width}:{height}:0:0,scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True, check=True).stdout
+    hashes = [hashlib.md5(raw[i:i + w * h]).digest() for i in range(0, len(raw) - w * h + 1, w * h)]
+    runs, start = [], 0
+    for i in range(1, len(hashes) + 1):
+        if i == len(hashes) or hashes[i] != hashes[start]:
+            if i - start >= min_seconds:
+                runs.append((start, i - 1))
+            start = i
+    return runs
+
+
+def finish(video: Path, captions: list[tuple[float, str]], end: float, out: Path) -> None:
+    """The capture is a fast, fat encode (the box is busy while recording);
+    re-encode it properly, with each caption shown until the next one."""
+    font = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                             "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf") if os.path.exists(f)), None)
+    if captions and not font:
+        print("no font for captions; leaving the video uncaptioned")
+        captions = []
+    filters = []
+    for i, (t, text) in enumerate(captions):
+        until_t = captions[i + 1][0] if i + 1 < len(captions) else end
+        f = out / f"caption-{i}.txt"
+        f.write_text("\n".join(textwrap.wrap(text, 100)))
+        filters.append(
+            f"drawtext=fontfile={font}:textfile={f}:fontsize=21:fontcolor=white:box=1:boxcolor=black@0.78:boxborderw=12:line_spacing=6:"
+            f"x=(w-text_w)/2:y=h-text_h-26:enable='between(t,{t:.2f},{until_t:.2f})'")
+    raw = video.with_name("venue-demo.raw.mp4")
+    video.rename(raw)
+    vf = ["-vf", ",".join(filters)] if filters else []
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), *vf,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-c:a", "copy", "-movflags", "+faststart", str(video)], check=True)
 
 
 def main() -> int:
@@ -164,7 +210,12 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="venue-demo-"))
     rig = Rig()
+    # Two displays, not one: LX polls the X clipboard on every UI frame, and
+    # with a browser on the same display that call blocks for seconds at a
+    # time (the LX window then updates once every ~7 s). Each gets its own X
+    # server; ffmpeg grabs both in one process and sets them side by side.
     display = free_display()
+    display2 = free_display(skip=display)
     env = dict(os.environ)
     env["DISPLAY"] = f":{display}"
     env["LIBGL_ALWAYS_SOFTWARE"] = "1"
@@ -174,8 +225,9 @@ def main() -> int:
 
     try:
         # --- display -----------------------------------------------------------
-        rig.spawn("xvfb", ["Xvfb", f":{display}", "-screen", "0", f"{width}x{height}x24", "-nolisten", "tcp"], out / "xvfb.log")
-        until("Xvfb", lambda: os.path.exists(f"/tmp/.X11-unix/X{display}"), 10)
+        rig.spawn("xvfb", ["Xvfb", f":{display}", "-screen", "0", f"{a.split}x{height}x24", "-nolisten", "tcp"], out / "xvfb.log")
+        rig.spawn("xvfb2", ["Xvfb", f":{display2}", "-screen", "0", f"{width - a.split}x{height}x24", "-nolisten", "tcp"], out / "xvfb2.log")
+        until("Xvfb", lambda: os.path.exists(f"/tmp/.X11-unix/X{display}") and os.path.exists(f"/tmp/.X11-unix/X{display2}"), 10)
 
         # --- sound card ----------------------------------------------------------
         pulse_dir = work / "pulse"
@@ -228,16 +280,19 @@ def main() -> int:
         (home / ".lxpreferences").write_text(json.dumps(prefs, indent=2))
         lx_env = {**env, "ALSA_CONFIG_PATH": str(asound), "IQE_AUDIO_INPUT": "default",
                   "IQE_DMX_TARGET": f"127.0.0.1:{art_target}"}
-        lx = rig.spawn("lx", ["java", "-XX:-OmitStackTraceInFastThrow",
+        # LX's software-rendered window, the browser and the encoder are the heavy
+        # parts; the venue engine's 40 Hz clock is the one that must not slip.
+        lx = rig.spawn("lx", ["nice", "-n", "8", "java", "-XX:-OmitStackTraceInFastThrow",
                               "-cp", "target/iqe-1.0-SNAPSHOT-jar-with-dependencies.jar:vendor/glxstudio.jar",
                               "heronarts.lx.studio.ChromatikIQE", "--opengl", "--force-output", a.project],
                        out / "lx.log", env=lx_env, cwd=str(home))
 
         # --- the emulator's page, beside it ---------------------------------------
-        rig.spawn("chromium", [chrome[-1], "--no-sandbox", "--disable-gpu", f"--user-data-dir={work / 'chrome'}",
+        rig.spawn("chromium", ["nice", "-n", "8", chrome[-1], "--no-sandbox", "--disable-gpu", f"--user-data-dir={work / 'chrome'}",
                                "--no-first-run", "--disable-infobars", "--hide-scrollbars",
-                               f"--window-position={a.split},0", f"--window-size={width - a.split},{height}",
-                               f"--app=http://127.0.0.1:{a.emu_port}/"], out / "chromium.log", env=env)
+                               "--window-position=0,0", f"--window-size={width - a.split},{height}",
+                               f"--app=http://127.0.0.1:{a.emu_port}/"], out / "chromium.log",
+                  env={**env, "DISPLAY": f":{display2}"})
 
         def lx_ready() -> bool:
             if lx.poll() is not None:
@@ -250,12 +305,21 @@ def main() -> int:
         # --- record, then play ----------------------------------------------------
         video = out / "venue-demo.mp4"
         ff = rig.spawn("ffmpeg", [
-            "ffmpeg", "-y", "-loglevel", "warning",
-            "-f", "x11grab", "-framerate", "30", "-video_size", f"{width}x{height}", "-i", f":{display}",
+            "nice", "-n", "5", "ffmpeg", "-y", "-loglevel", "warning",
+            "-f", "x11grab", "-framerate", "30", "-video_size", f"{a.split}x{height}", "-i", f":{display}",
+            "-f", "x11grab", "-framerate", "30", "-video_size", f"{width - a.split}x{height}", "-i", f":{display2}",
             "-f", "pulse", "-i", "rec.monitor",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-filter_complex", "[0:v][1:v]hstack=inputs=2[v]", "-map", "[v]", "-map", "2:a",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "15", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(video),
         ], out / "ffmpeg.log", env=env)
+        # The emulator's wire checks are running maxima: forget start-up.
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{a.emu_port}/api/reset", method="POST"), timeout=3).read()
+        except Exception:
+            pass
+        record_t0 = time.time()
+        captions: list[tuple[float, str]] = []
         time.sleep(1.5)
         player = rig.spawn("song", ["ffmpeg", "-loglevel", "error", "-re", "-ss", str(a.start), "-i", str(song),
                                     "-t", str(a.duration), "-f", "pulse", "-device", "rec", "song"],
@@ -266,8 +330,12 @@ def main() -> int:
             now = time.time() - t0
             while script and script[0]["t"] <= now:
                 step = script.pop(0)
-                osc_send(3030, step["osc"], step.get("args", []))
-                print(f"  {now:6.1f}s  {step['osc']} {step.get('args', [])}")
+                if "osc" in step:
+                    osc_send(a.osc_port, step["osc"], step.get("args", []))
+                    print(f"  {now:6.1f}s  {step['osc']} {step.get('args', [])}")
+                if "caption" in step:
+                    captions.append((time.time() - record_t0, step["caption"]))
+                    print(f"  {now:6.1f}s  “{step['caption']}”")
             if lx.poll() is not None:
                 raise SystemExit(f"LX died during the recording: see {out / 'lx.log'}")
             time.sleep(0.1)
@@ -285,6 +353,12 @@ def main() -> int:
         rig.stop(ff, signal.SIGINT, wait=20)
         if not video.is_file() or video.stat().st_size < 100_000:
             raise SystemExit(f"no usable video was written: see {out / 'ffmpeg.log'}")
+        frozen = frozen_runs(video, a.split, height)
+        finish(video, captions, a.duration + 3, out)
+        if frozen:
+            # A recording of a stalled window proves nothing: say so, loudly.
+            raise SystemExit("the LX window stopped updating during: "
+                             + ", ".join(f"{s}-{e} s" for s, e in frozen) + f"  (video kept: {video})")
         print(f"\n{video}  ({video.stat().st_size / 1e6:.1f} MB)")
         print(f"emulator: {json.dumps({k: stats.get(k) for k in ('packets', 'pps', 'pinnedViolations', 'snaps', 'seqGaps')})}")
         return 0

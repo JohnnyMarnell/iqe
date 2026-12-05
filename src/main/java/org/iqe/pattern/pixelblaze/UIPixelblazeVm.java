@@ -9,6 +9,7 @@ import heronarts.glx.ui.component.UIKnob;
 import heronarts.glx.ui.component.UILabel;
 import heronarts.glx.ui.component.UITextBox;
 import heronarts.glx.ui.vg.VGraphics;
+import heronarts.lx.LXLoopTask;
 import heronarts.lx.parameter.LXParameterListener;
 import heronarts.lx.studio.LXStudio.UI;
 import heronarts.lx.studio.ui.device.UIDevice;
@@ -17,6 +18,7 @@ import org.iqe.pb.PbCatalog;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * The Pixelblaze pattern's device panel: a library browser on the left —
@@ -32,6 +34,7 @@ public class UIPixelblazeVm implements UIDeviceControls<PixelblazeVmPattern> {
 
   private LXParameterListener onLoaded;
   private LXParameterListener onList;
+  private LXLoopTask pump;
 
   @Override
   public void buildDeviceControls(UI ui, UIDevice device, PixelblazeVmPattern pattern) {
@@ -193,12 +196,24 @@ public class UIPixelblazeVm implements UIDeviceControls<PixelblazeVmPattern> {
       list.redraw();
     };
 
-    this.onLoaded = p -> relabel.run();
-    this.onList = p -> refill.run();
+    // The pattern's parameters change on the engine's thread (auto-cycle, OSC,
+    // MIDI); a list or a label may only be rebuilt on the UI's. So listeners
+    // just raise a flag, and the UI pump does the work.
+    final AtomicBoolean loadedDirty = new AtomicBoolean(true);
+    final AtomicBoolean listDirty = new AtomicBoolean(true);
+    this.onLoaded = p -> loadedDirty.set(true);
+    this.onList = p -> listDirty.set(true);
     pattern.loaded.addListener(this.onLoaded);
     pattern.listChanged.addListener(this.onList);
-    refill.run();
-    relabel.run();
+    this.pump = deltaMs -> {
+      if (listDirty.getAndSet(false)) {
+        refill.run();
+      }
+      if (loadedDirty.getAndSet(false)) {
+        relabel.run();
+      }
+    };
+    org.iqe.UiPump.add(this.pump);
   }
 
   @Override
@@ -208,6 +223,9 @@ public class UIPixelblazeVm implements UIDeviceControls<PixelblazeVmPattern> {
     }
     if (this.onList != null) {
       pattern.listChanged.removeListener(this.onList);
+    }
+    if (this.pump != null) {
+      org.iqe.UiPump.remove(this.pump);
     }
   }
 }

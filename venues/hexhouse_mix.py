@@ -92,10 +92,11 @@ def build(structure: Path, pixelblaze: bool = True) -> Project:
     ], blend="multiply", autocycle_s=32.0, transition_s=5.0)
 
     # 3 — the music, straight from LX's meter: low bands on one side of the
-    # room, high on the other, each light as bright as its band.
+    # room, high on the other. Multiplied in, so the fader goes from "the
+    # colour field as it is" to "the colour field drawn by the spectrum".
     p.channel("Spectrum", [
         pattern("org.iqe.pattern.EqVisualizerPattern", "EQ across the room"),
-    ], blend="add", fader=0.0, transition_s=None)
+    ], blend="multiply", fader=0.0, transition_s=None)
 
     if pixelblaze:
         from hexhouse_pixelblaze import pixelblaze_channel

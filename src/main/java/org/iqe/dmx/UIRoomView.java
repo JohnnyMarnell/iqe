@@ -34,8 +34,8 @@ public class UIRoomView extends UI2dComponent {
     super(x, y, w, h);
     this.lx = lx;
     setDescription("Plan view of the DMX fixtures: colour from the mixer, beams from the Movers effect");
-    // The colours change every frame; so must the drawing.
-    lx.engine.addLoopTask(deltaMs -> redraw());
+    // The colours change every frame; so must the drawing: RoomViewLayer's
+    // UI-thread task calls redraw() each loop.
   }
 
   /** True once the model holds at least one DMX fixture worth drawing. */

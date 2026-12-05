@@ -464,6 +464,7 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
     public void onUIReady(LXStudio lx, LXStudio.UI ui) {
         new UIAutopilot(ui, this.autopilot, ui.leftPane.global.getContentWidth())
                 .addToContainer(ui.leftPane.global, 0);
+        UiPump.install(ui);
         org.iqe.dmx.RoomViewLayer.install(lx, ui);
     }
 
