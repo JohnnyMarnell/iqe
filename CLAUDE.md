@@ -41,8 +41,26 @@ here in LX ecosystem.
 - docs/RUNNING.md — every subsystem, ports, env setup, what's broken/dead
 - docs/DMX-PARCANS.md — the 8 U'King par cans via the Pknight ArtNet→DMX node (2025 burn)
 - docs/TOUCHDESIGNER.md — TD → ArtNet attempt, the working Electron/python simulators, how to finish
-- docs/PIXELBLAZE-EMULATOR-LX.md — ~/src/staff-infection's PixelBlaze emulator + gallery, wiring to LX
+- docs/PIXELBLAZE-EMULATOR-LX.md — ~/src/staff-infection's PixelBlaze emulator + gallery, wiring to LX (the Sept 2026 survey; option iii, a Java pb-vm, is what got built — docs/PIXELBLAZE-VM.md)
+- docs/VENUE-DMX.md — DMX fixtures by profile, moving heads, the Hex House project, recording LX + the venue emulator
 - NETWORKING-NOTES.md, PIXELBLAZE_FLEET.md, SPEED_CONTROL_README.md — older, corrected in Sept 2026
+
+# DMX venues and Pixelblaze (since 2026-12)
+
+- docs/VENUE-DMX.md — `org.iqe.dmx`: `DmxFixture` (any DMX light from a JSON profile), `DmxOutput` (one Art-Net
+  packet per universe), `Movers` (the effect that aims moving heads), `UIRoomView`; `Projects/hexhouse.lxp` is
+  **generated** (`just hexhouse-sync`, `just hexhouse-project` from `venues/hexhouse_mix.py`) — edit the mix, not the .lxp.
+- docs/PIXELBLAZE-VM.md — `org.iqe.pb`: a Java port of staff-infection's Pixelblaze bytecode VM (byte-identical to
+  the JS VM on all 503 bundled patterns, `just pb-conformance`), and `PixelblazeVmPattern` ("Pixelblaze" in the
+  pattern list): library browser, controls on K1–K8/T1–T4, sensor audio from LX's input. Prefer it over
+  `PixelBlazeBlowser` (Nashorn + glue.js), which stays only so old projects load.
+- **LX parameters change on the engine thread; UI objects may only be touched on the UI thread.** Never call
+  `ui.addLoopTask` from a device panel (the UI is iterating that list: a ConcurrentModificationException kills the
+  window) — add a poller to `org.iqe.UiPump` instead, and have listeners only raise a flag.
+- Linux: `just build` picks LWJGL's Linux natives (pom profiles); `just lx` then opens the GUI. Under Xvfb the 2D UI
+  draws on Mesa's software GL but the 3D point cloud does not. LX and a browser must not share an X display
+  (GLX's per-frame clipboard poll blocks). `just venue-demo` is the worked example.
+- `IQE_DMX_TARGET=host:port`, `IQE_AUDIO_INPUT=<name>`, `IQE_AUDIO_DEBUG=1`, `IQE_ROOM_VIEW=on|off` — see docs/VENUE-DMX.md.
 
 # Pattern Development
 
