@@ -40,7 +40,7 @@ def gradient(label: str, **kw):
 
 
 def noise(label: str, **kw):
-    base = dict(midpoint=45.0, contrast=120.0, minLevel=18.0, maxLevel=100.0, scale=1.0, minScale=1.0, maxScale=10.0,
+    base = dict(midpoint=45.0, contrast=110.0, minLevel=38.0, maxLevel=100.0, scale=1.0, minScale=1.0, maxScale=10.0,
                 xScale=0.2, yScale=0.0, zScale=0.3, motion=True, motionSpeed=0.25, motionSpeedRange=12.0,
                 xMotion=0.3, yMotion=0.0, zMotion=0.6, algorithm=0, octaves=2)
     return pattern(LX + "texture.NoisePattern", label, **{**base, **kw})
@@ -83,10 +83,10 @@ def build(structure: Path, pixelblaze: bool = True) -> Project:
     p.channel("Texture", [
         noise("Clouds"),
         chevron("Tide", zAmt=1.0, xAmt=0.0, stripes=0.2),
-        noise("Slow ridges", algorithm=3, xScale=0.35, zScale=0.15, motionSpeed=0.18, minLevel=25.0),
+        noise("Slow ridges", algorithm=3, xScale=0.35, zScale=0.15, motionSpeed=0.18, minLevel=40.0),
         chevron("Arrow", xAmt=0.8, zAmt=0.8, stripes=0.3, speedBipolar=-14.0),
         pattern(LX + "form.PlanesPattern", "Planes"),
-        noise("Drift", xScale=0.1, zScale=0.5, xMotion=-0.4, zMotion=0.2, contrast=90.0, minLevel=30.0),
+        noise("Drift", xScale=0.1, zScale=0.5, xMotion=-0.4, zMotion=0.2, contrast=90.0, minLevel=45.0),
         pattern(LX + "texture.SparklePattern", "Glints", density=30.0, speed=0.3, variation=40.0, duration=100.0,
                 sharp=-0.4, baseLevel=35.0, minLevel=55.0, maxLevel=100.0),
     ], blend="multiply", autocycle_s=32.0, transition_s=5.0)

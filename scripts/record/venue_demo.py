@@ -168,14 +168,17 @@ def finish(video: Path, captions: list[tuple[float, str]], end: float, out: Path
     if captions and not font:
         print("no font for captions; leaving the video uncaptioned")
         captions = []
-    filters = []
+    # Captions get a strip of their own under the picture: nothing in either
+    # window is hidden behind one.
+    strip = 84
+    filters = [f"pad=iw:ih+{strip}:0:0:color=0x101014"] if captions else []
     for i, (t, text) in enumerate(captions):
         until_t = captions[i + 1][0] if i + 1 < len(captions) else end
         f = out / f"caption-{i}.txt"
-        f.write_text("\n".join(textwrap.wrap(text, 100)))
+        f.write_text("\n".join(textwrap.wrap(text, 120)))
         filters.append(
-            f"drawtext=fontfile={font}:textfile={f}:fontsize=21:fontcolor=white:box=1:boxcolor=black@0.78:boxborderw=12:line_spacing=6:"
-            f"x=(w-text_w)/2:y=h-text_h-26:enable='between(t,{t:.2f},{until_t:.2f})'")
+            f"drawtext=fontfile={font}:textfile={f}:fontsize=23:fontcolor=0xf0f0f0:line_spacing=7:"
+            f"x=(w-text_w)/2:y=h-{strip}+({strip}-text_h)/2:enable='between(t,{t:.2f},{until_t:.2f})'")
     raw = video.with_name("venue-demo.raw.mp4")
     video.rename(raw)
     vf = ["-vf", ",".join(filters)] if filters else []
