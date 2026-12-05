@@ -888,27 +888,27 @@
   ]
  },
  "engine": {
-  "id": 1073,
+  "id": 1108,
   "class": "heronarts.lx.LXEngine",
   "internal": {},
   "parameters": {
    "label": "Engine",
-   "framesPerSecond": 60.0,
+   "framesPerSecond": 40.0,
    "speed": 1.0,
    "multithreaded": true
   },
   "children": {
    "mixer": {
-    "id": 1069,
+    "id": 1104,
     "class": "heronarts.lx.mixer.LXMixerEngine",
     "internal": {},
     "parameters": {
      "label": "Mixer",
-     "focusedChannel": 0
+     "focusedChannel": 3
     },
     "children": {
      "master": {
-      "id": 1072,
+      "id": 1107,
       "class": "heronarts.lx.mixer.LXMasterBus",
       "internal": {},
       "parameters": {
@@ -918,7 +918,7 @@
       "children": {},
       "effects": [
        {
-        "id": 1062,
+        "id": 1097,
         "class": "org.iqe.GlobalControls",
         "internal": {
          "expanded": true,
@@ -931,7 +931,7 @@
         },
         "children": {
          "modulation": {
-          "id": 1063,
+          "id": 1098,
           "class": "heronarts.lx.modulation.LXModulationEngine",
           "internal": {},
           "parameters": {
@@ -946,7 +946,7 @@
         "deviceVersion": -1
        },
        {
-        "id": 1064,
+        "id": 1099,
         "class": "org.iqe.Audio$NO_TOUCHY",
         "internal": {
          "expanded": true,
@@ -959,7 +959,7 @@
         },
         "children": {
          "modulation": {
-          "id": 1065,
+          "id": 1100,
           "class": "heronarts.lx.modulation.LXModulationEngine",
           "internal": {},
           "parameters": {
@@ -974,7 +974,7 @@
         "deviceVersion": -1
        },
        {
-        "id": 1066,
+        "id": 1101,
         "class": "org.iqe.dmx.Movers",
         "internal": {
          "expanded": true,
@@ -994,7 +994,7 @@
         },
         "children": {
          "modulation": {
-          "id": 1067,
+          "id": 1102,
           "class": "heronarts.lx.modulation.LXModulationEngine",
           "internal": {},
           "parameters": {
@@ -1568,11 +1568,514 @@
         "deviceVersion": -1
        }
       ]
+     },
+     {
+      "id": 1094,
+      "class": "heronarts.lx.mixer.LXChannel",
+      "internal": {},
+      "parameters": {
+       "label": "Pixelblaze",
+       "fader": 0.5,
+       "enabled": true,
+       "blendMode": 4,
+       "autoCycleEnabled": true,
+       "autoCycleMode": 0,
+       "transitionEnabled": true,
+       "focusedPattern": 0,
+       "autoCycleTimeSecs": 22.0,
+       "transitionTimeSecs": 4.0
+      },
+      "children": {},
+      "effects": [],
+      "clips": [],
+      "patternIndex": 0,
+      "patterns": [
+       {
+        "id": 1062,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Spectro Waterfall",
+         "enabled": true,
+         "pattern": "Spectro Waterfall",
+         "speed": 1.0,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1063,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1064,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Wavy Bands",
+         "enabled": true,
+         "pattern": "Wavy Bands",
+         "speed": 0.6,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1065,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1066,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Spectro Ribbons",
+         "enabled": true,
+         "pattern": "Spectro Ribbons",
+         "speed": 1.0,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1067,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1068,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Swirlpool 2D",
+         "enabled": true,
+         "pattern": "Swirlpool 2D",
+         "speed": 0.6,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1069,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1070,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Spectro Vortex",
+         "enabled": true,
+         "pattern": "Spectro Vortex",
+         "speed": 1.0,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1071,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1072,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Twinsuns2d",
+         "enabled": true,
+         "pattern": "Twinsuns2d",
+         "speed": 0.7,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1073,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1074,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Cinder Current",
+         "enabled": true,
+         "pattern": "Cinder Current",
+         "speed": 1.0,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1075,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1076,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Icefloes2d",
+         "enabled": true,
+         "pattern": "Icefloes2d",
+         "speed": 0.8,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1077,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1078,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Spectrum Wings",
+         "enabled": true,
+         "pattern": "Spectrum Wings",
+         "speed": 1.0,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1079,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1080,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Wandering Pulsar2d",
+         "enabled": true,
+         "pattern": "Wandering Pulsar2d",
+         "speed": 0.6,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1081,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1082,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Spectro Fire",
+         "enabled": true,
+         "pattern": "Spectro Fire",
+         "speed": 0.8,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1083,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1084,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "honeycomb 2D_3D",
+         "enabled": true,
+         "pattern": "honeycomb 2D_3D",
+         "speed": 0.7,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1085,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1086,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Rgbplasma No2",
+         "enabled": true,
+         "pattern": "Rgbplasma No2",
+         "speed": 0.5,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1087,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1088,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Worleynoise2d",
+         "enabled": true,
+         "pattern": "Worleynoise2d",
+         "speed": 0.6,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1089,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1090,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Sinus",
+         "enabled": true,
+         "pattern": "Sinus",
+         "speed": 0.7,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1091,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       },
+       {
+        "id": 1092,
+        "class": "org.iqe.pattern.pixelblaze.PixelblazeVmPattern",
+        "internal": {
+         "expanded": true,
+         "modulationExpanded": false
+        },
+        "parameters": {
+         "label": "Magma Tunnel2d",
+         "enabled": true,
+         "pattern": "Magma Tunnel2d",
+         "speed": 0.8,
+         "mapMode": 1
+        },
+        "children": {
+         "modulation": {
+          "id": 1093,
+          "class": "heronarts.lx.modulation.LXModulationEngine",
+          "internal": {},
+          "parameters": {
+           "label": "Modulation"
+          },
+          "children": {},
+          "modulators": [],
+          "modulations": [],
+          "triggers": []
+         }
+        },
+        "deviceVersion": -1
+       }
+      ]
      }
     ]
    },
    "modulation": {
-    "id": 1070,
+    "id": 1105,
     "class": "heronarts.lx.modulation.LXModulationEngine",
     "internal": {},
     "parameters": {
@@ -1581,7 +2084,24 @@
     "children": {},
     "modulators": [
      {
-      "id": 1068,
+      "id": 1095,
+      "class": "heronarts.lx.modulator.VariableLFO",
+      "internal": {},
+      "parameters": {
+       "label": "LX <-> Pixelblaze",
+       "running": true,
+       "loop": true,
+       "tempoSync": false,
+       "clockMode": 1,
+       "periodFast": 84000.0,
+       "periodSlow": 84000.0,
+       "wave": 0,
+       "phase": 0.75
+      },
+      "children": {}
+     },
+     {
+      "id": 1103,
       "class": "org.iqe.AudioModulators$Root",
       "internal": {},
       "parameters": {
@@ -1591,11 +2111,33 @@
       "children": {}
      }
     ],
-    "modulations": [],
+    "modulations": [
+     {
+      "source": {
+       "id": 1095,
+       "path": "/modulation/modulator/1"
+      },
+      "target": {
+       "componentId": 1094,
+       "parameterPath": "fader",
+       "path": "/mixer/channel/4/fader"
+      },
+      "id": 1096,
+      "class": "heronarts.lx.modulation.LXCompoundModulation",
+      "internal": {},
+      "parameters": {
+       "label": "LX",
+       "enabled": true,
+       "polarity": 1,
+       "range": 0.9
+      },
+      "children": {}
+     }
+    ],
     "triggers": []
    },
    "output": {
-    "id": 1071,
+    "id": 1106,
     "class": "heronarts.lx.LXEngine$Output",
     "internal": {},
     "parameters": {
@@ -1632,8 +2174,8 @@
       "parameters": {
        "label": "Meter",
        "running": true,
-       "gain": 6.0,
-       "range": 42.0,
+       "gain": 0.0,
+       "range": 36.0,
        "attack": 12.0,
        "release": 220.0,
        "slope": 4.5
@@ -2040,9 +2582,9 @@
     "perspective": 30.0,
     "camera": {
      "active": true,
-     "radius": 600.0,
-     "theta": 30.0,
-     "phi": -30.0,
+     "radius": 330.0,
+     "theta": 0.0,
+     "phi": 89.0,
      "x": 65.0,
      "y": 300.0,
      "z": 64.0

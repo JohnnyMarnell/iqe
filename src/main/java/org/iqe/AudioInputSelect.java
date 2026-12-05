@@ -22,7 +22,32 @@ public final class AudioInputSelect {
 
   private AudioInputSelect() {}
 
+  private static boolean monitoring = false;
+
+  /** `IQE_AUDIO_DEBUG=1`: log what the meter hears every two seconds — "is LX getting sound at all?" */
+  private static void monitor(LX lx) {
+    if (monitoring || System.getenv("IQE_AUDIO_DEBUG") == null) {
+      return;
+    }
+    monitoring = true;
+    final double[] since = { 0 };
+    lx.engine.addLoopTask(deltaMs -> {
+      since[0] += deltaMs;
+      if (since[0] >= 2000) {
+        since[0] = 0;
+        heronarts.lx.audio.LXAudioEngine audio = lx.engine.audio;
+        LOG.info("Audio: enabled={} input={} level={} dB normalized={} bass={} | pixelblaze energyAverage={} peak={}",
+          audio.enabled.isOn(), audio.input.device.getObject(),
+          String.format("%.1f", audio.meter.getDecibels()), String.format("%.2f", audio.meter.getNormalized()),
+          String.format("%.2f", audio.meter.getAverage(0, Math.max(1, audio.meter.numBands / 4))),
+          String.format("%.4f", org.iqe.pattern.pixelblaze.PixelblazeVmPattern.lastEnergy),
+          String.format("%.4f", org.iqe.pattern.pixelblaze.PixelblazeVmPattern.lastPeak));
+      }
+    });
+  }
+
   public static void apply(LX lx) {
+    monitor(lx);
     String want = System.getProperty("iqe.audio.input", System.getenv("IQE_AUDIO_INPUT"));
     LXAudioInput input = lx.engine.audio.input;
     LXAudioInput.Device[] devices = input.device.getObjects();

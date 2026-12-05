@@ -79,6 +79,7 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
                 PBAudio1.class,
                 PBFireworkNova.class,
                 PixelBlazeBlowser.class,
+                org.iqe.pattern.pixelblaze.PixelblazeVmPattern.class,
                 PixelblazePatterns.PBTemp.class,
 
                 DiagnosticColorCyclePattern.class,
@@ -456,12 +457,14 @@ public class LXPluginIQE implements LXStudio.Plugin, LX.ProjectListener, LX.List
     public void initializeUI(LXStudio lx, LXStudio.UI ui) {
         LXStudio.Registry registry = (LXStudio.Registry) lx.registry;
         registry.addUIDeviceControls(UIPixelblazePattern.class);
+        registry.addUIDeviceControls(org.iqe.pattern.pixelblaze.UIPixelblazeVm.class);
     }
 
     @Override
     public void onUIReady(LXStudio lx, LXStudio.UI ui) {
         new UIAutopilot(ui, this.autopilot, ui.leftPane.global.getContentWidth())
                 .addToContainer(ui.leftPane.global, 0);
+        org.iqe.dmx.RoomViewLayer.install(lx, ui);
     }
 
     @Override

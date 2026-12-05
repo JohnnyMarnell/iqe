@@ -54,11 +54,13 @@ def chevron(label: str, **kw):
 
 def build(structure: Path, pixelblaze: bool = True) -> Project:
     p = Project.from_structure(structure)
-    p.engine_params.update(framesPerSecond=60.0, speed=1.0)
+    # 40 fps is the venue's Art-Net rate: sending faster only makes the engine's
+    # ingress drop frames.
+    p.engine_params.update(framesPerSecond=40.0, speed=1.0)
     p.tempo = tempo(116.0)
     # LX's own audio input. The device is chosen by name at run time
     # (IQE_AUDIO_INPUT); the meter is what everything audio-reactive reads.
-    p.audio = audio(device=0, gain=6.0, range_db=42.0, attack=12.0, release=220.0, slope=4.5)
+    p.audio = audio(device=0, gain=0.0, range_db=36.0, attack=12.0, release=220.0, slope=4.5)
     p.palette = palette([
         ("Sunset", [(33, 84, 100), (317, 92, 78), (61, 86, 100)]),
         ("Moody", [(0, 100, 100), (317, 92, 59), (39, 100, 87)]),

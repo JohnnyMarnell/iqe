@@ -78,6 +78,7 @@ class Project:
         self.tempo: dict[str, Any] | None = None
         self.palette: dict[str, Any] | None = None
         self.ui: dict[str, Any] = {}
+        self.focus_channel = 0
 
     @classmethod
     def from_structure(cls, path: str | Path) -> "Project":
@@ -148,7 +149,7 @@ class Project:
     def build(self) -> dict[str, Any]:
         children: dict[str, Any] = {
             "mixer": _component(
-                "heronarts.lx.mixer.LXMixerEngine", "Mixer", {"focusedChannel": 0},
+                "heronarts.lx.mixer.LXMixerEngine", "Mixer", {"focusedChannel": self.focus_channel},
                 channels=self.channels,
             ),
             "modulation": _component(
